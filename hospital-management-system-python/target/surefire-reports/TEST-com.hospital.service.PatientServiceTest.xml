@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.hospital.service.PatientServiceTest" time="0.458" tests="25" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\Riaan\eclipse-workspace\hospital-management-system\target\test-classes;C:\Users\Riaan\eclipse-workspace\hospital-management-system\target\classes;C:\Users\Riaan\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;C:\Users\Riaan\.m2\repository\com\zaxxer\HikariCP\5.1.0\HikariCP-5.1.0.jar;C:\Users\Riaan\.m2\repository\org\slf4j\slf4j-api\2.0.11\slf4j-api-2.0.11.jar;C:\Users\Riaan\.m2\repository\ch\qos\logback\logback-classic\1.4.14\logback-classic-1.4.14.jar;C:\Users\Riaan\.m2\repository\ch\qos\logback\logback-core\1.4.14\logback-core-1.4.14.jar;C:\Users\Riaan\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\Riaan\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Asia/Calcutta"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="C:\Users\Riaan\.p2\pool\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.11.v20260515-1531\jre\bin"/>
+    <property name="sun.java.command" value="C:\Users\Riaan\AppData\Local\Temp\surefire6311444825447676632\surefirebooter-20260710191224176_3.jar C:\Users\Riaan\AppData\Local\Temp\surefire6311444825447676632 2026-07-10T19-12-23_839-jvmRun1 surefire-20260710191224176_1tmp surefire_0-20260710191224176_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\Riaan\eclipse-workspace\hospital-management-system\target\test-classes;C:\Users\Riaan\eclipse-workspace\hospital-management-system\target\classes;C:\Users\Riaan\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;C:\Users\Riaan\.m2\repository\com\zaxxer\HikariCP\5.1.0\HikariCP-5.1.0.jar;C:\Users\Riaan\.m2\repository\org\slf4j\slf4j-api\2.0.11\slf4j-api-2.0.11.jar;C:\Users\Riaan\.m2\repository\ch\qos\logback\logback-classic\1.4.14\logback-classic-1.4.14.jar;C:\Users\Riaan\.m2\repository\ch\qos\logback\logback-core\1.4.14\logback-core-1.4.14.jar;C:\Users\Riaan\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\Riaan\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\Riaan"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-04-21"/>
+    <property name="java.home" value="C:\Users\Riaan\.p2\pool\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.11.v20260515-1531\jre"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\Riaan\eclipse-workspace\hospital-management-system"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\Riaan\AppData\Local\Temp\surefire6311444825447676632\surefirebooter-20260710191224176_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.11+10-LTS"/>
+    <property name="user.name" value="Riaan"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="skipTests" value="false"/>
+    <property name="java.vendor.version" value="Temurin-21.0.11+10"/>
+    <property name="localRepository" value="C:\Users\Riaan\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\Riaan\AppData\Local\Temp\"/>
+    <property name="java.version" value="21.0.11"/>
+    <property name="user.dir" value="C:\Users\Riaan\eclipse-workspace\hospital-management-system"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Users\Riaan\.p2\pool\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.11.v20260515-1531\jre\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:/Users/Riaan/.p2/pool/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.11.v20260515-1531/jre/bin/server;C:/Users/Riaan/.p2/pool/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.11.v20260515-1531/jre/bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Users\Riaan\Downloads\apache-maven-3.9.16-bin\apache-maven-3.9.16\bin;C:\Users\Riaan\AppData\Local\Microsoft\WindowsApps;C:\Users\Riaan\.p2\pool\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.11.v20260515-1531\jre\bin;C:\Users\Riaan\Downloads\apache-maven-3.9.16-bin\apache-maven-3.9.16\bin;;C:\Windows\system32;;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21.0.11+10-LTS"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="testSearchPatientByExactName" classname="com.hospital.service.PatientServiceTest" time="0.009">
+    <system-out><![CDATA[2026-07-10 19:12:27.315 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.323 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.338 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.340 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.341 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+2026-07-10 19:12:27.344 [main] INFO  com.hospital.service.PatientService - PatientService initialized
+Test setup completed. Database initialized.
+2026-07-10 19:12:27.355 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.357 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.359 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.360 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.361 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Search Patient by Exact Name ---
+2026-07-10 19:12:27.362 [main] INFO  com.hospital.service.PatientService - Adding new patient: Michael Brown
+2026-07-10 19:12:27.363 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.365 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P030
+2026-07-10 19:12:27.366 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.366 [main] INFO  com.hospital.service.PatientService - Searching patients by name: Michael Brown
+2026-07-10 19:12:27.369 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.396 [main] INFO  com.hospital.dao.PatientDAO - Found 1 patients with name containing: Michael Brown in 27 ms
+✓ Patient found successfully by exact name
+]]></system-out>
+  </testcase>
+  <testcase name="testDeletePatientSuccessfully" classname="com.hospital.service.PatientServiceTest" time="0.009">
+    <system-out><![CDATA[2026-07-10 19:12:27.398 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.399 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.400 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.401 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.402 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Delete Patient Successfully ---
+2026-07-10 19:12:27.403 [main] INFO  com.hospital.service.PatientService - Adding new patient: Chris Martin
+2026-07-10 19:12:27.404 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.405 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P070
+2026-07-10 19:12:27.406 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.407 [main] INFO  com.hospital.service.PatientService - Searching patient by ID: P070
+2026-07-10 19:12:27.407 [main] DEBUG com.hospital.dao.PatientDAO - Patient P070 found in cache
+2026-07-10 19:12:27.408 [main] INFO  com.hospital.service.PatientService - Deleting patient with ID: P070
+2026-07-10 19:12:27.408 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.411 [main] INFO  com.hospital.dao.PatientDAO - Patient deleted successfully with ID: P070
+2026-07-10 19:12:27.412 [main] INFO  com.hospital.service.PatientService - Patient deleted successfully
+✓ Patient deleted successfully!
+2026-07-10 19:12:27.412 [main] INFO  com.hospital.service.PatientService - Searching patient by ID: P070
+2026-07-10 19:12:27.413 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.414 [main] DEBUG com.hospital.dao.PatientDAO - Patient not found with ID: P070
+✓ Patient deleted successfully
+]]></system-out>
+  </testcase>
+  <testcase name="testSearchWithNullName" classname="com.hospital.service.PatientServiceTest" time="0.007">
+    <system-out><![CDATA[2026-07-10 19:12:27.419 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.420 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.422 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.423 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.425 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Search with Null Name ---
+2026-07-10 19:12:27.426 [main] INFO  com.hospital.service.PatientService - Searching patients by name: null
+2026-07-10 19:12:27.427 [main] WARN  com.hospital.dao.PatientDAO - Attempt to search patient with null or empty name
+2026-07-10 19:12:27.430 [main] ERROR c.h.exception.GlobalExceptionHandler - Patient Exception occurred: Patient name cannot be null or empty
+com.hospital.exception.PatientException: Patient name cannot be null or empty
+	at com.hospital.dao.PatientDAO.searchPatientByName(PatientDAO.java:212)
+	at com.hospital.service.PatientService.searchPatientByName(PatientService.java:103)
+	at com.hospital.service.PatientServiceTest.testSearchWithNullName(PatientServiceTest.java:287)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Error: Patient name cannot be null or empty
+✓ Null name search handled correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testSearchWithSpecialCharacters" classname="com.hospital.service.PatientServiceTest" time="0.044">
+    <system-out><![CDATA[2026-07-10 19:12:27.437 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.437 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.438 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.440 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.440 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Search with Special Characters ---
+2026-07-10 19:12:27.441 [main] INFO  com.hospital.service.PatientService - Adding new patient: O'Brien
+2026-07-10 19:12:27.442 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.443 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P210
+2026-07-10 19:12:27.444 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.446 [main] INFO  com.hospital.service.PatientService - Searching patients by name: O'Brien
+2026-07-10 19:12:27.447 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.449 [main] INFO  com.hospital.dao.PatientDAO - Found 1 patients with name containing: O'Brien in 2 ms
+✓ Special character search handled correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testSearchPatientByValidId" classname="com.hospital.service.PatientServiceTest" time="0.087">
+    <system-out><![CDATA[2026-07-10 19:12:27.454 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.455 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.456 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.456 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.458 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Search Patient by Valid ID ---
+2026-07-10 19:12:27.458 [main] INFO  com.hospital.service.PatientService - Adding new patient: Emma Wilson
+2026-07-10 19:12:27.459 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.460 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P020
+2026-07-10 19:12:27.460 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.460 [main] INFO  com.hospital.service.PatientService - Searching patient by ID: P020
+2026-07-10 19:12:27.460 [main] DEBUG com.hospital.dao.PatientDAO - Patient P020 found in cache
+✓ Patient found successfully by ID
+]]></system-out>
+  </testcase>
+  <testcase name="testUpdatePatientSuccessfully" classname="com.hospital.service.PatientServiceTest" time="0.017">
+    <system-out><![CDATA[2026-07-10 19:12:27.464 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.465 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.470 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.471 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.472 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Update Patient Successfully ---
+2026-07-10 19:12:27.474 [main] INFO  com.hospital.service.PatientService - Adding new patient: Lisa Anderson
+2026-07-10 19:12:27.475 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.478 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P060
+2026-07-10 19:12:27.479 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.479 [main] INFO  com.hospital.service.PatientService - Updating patient with ID: P060
+2026-07-10 19:12:27.479 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.482 [main] INFO  com.hospital.dao.PatientDAO - Patient updated successfully with ID: P060
+2026-07-10 19:12:27.483 [main] INFO  com.hospital.service.PatientService - Patient updated successfully
+✓ Patient updated successfully!
+2026-07-10 19:12:27.484 [main] INFO  com.hospital.service.PatientService - Searching patient by ID: P060
+2026-07-10 19:12:27.485 [main] DEBUG com.hospital.dao.PatientDAO - Patient P060 found in cache
+✓ Patient updated successfully
+]]></system-out>
+  </testcase>
+  <testcase name="testAddPatientWithNullDOB" classname="com.hospital.service.PatientServiceTest" time="0.026">
+    <system-out><![CDATA[2026-07-10 19:12:27.486 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.487 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.488 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.489 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.490 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Add Patient with Null DOB ---
+2026-07-10 19:12:27.492 [main] INFO  com.hospital.service.PatientService - Adding new patient: Test Patient
+2026-07-10 19:12:27.493 [main] WARN  com.hospital.service.PatientService - Patient date of birth is null
+2026-07-10 19:12:27.493 [main] WARN  c.h.exception.GlobalExceptionHandler - Validation Error: Invalid patient data
+Validation Error: Invalid patient data
+✓ Patient with null DOB rejected correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testDuplicatePatientId" classname="com.hospital.service.PatientServiceTest" time="0.022">
+    <system-out><![CDATA[2026-07-10 19:12:27.494 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.494 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.495 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.496 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.497 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Duplicate Patient ID ---
+2026-07-10 19:12:27.498 [main] INFO  com.hospital.service.PatientService - Adding new patient: First Patient
+2026-07-10 19:12:27.499 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.501 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P200
+2026-07-10 19:12:27.501 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.501 [main] INFO  com.hospital.service.PatientService - Adding new patient: Second Patient
+2026-07-10 19:12:27.502 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.507 [main] ERROR com.hospital.dao.PatientDAO - Error adding patient: Unique index or primary key violation: "PUBLIC.PRIMARY_KEY_F ON PUBLIC.PATIENT(PATIENT_ID) VALUES ( /* 10 */ 'P200' )"; SQL statement:
+INSERT INTO PATIENT (PATIENT_ID, NAME, GENDER, DATE_OF_BIRTH, LOCATION) VALUES (?, ?, ?, ?, ?) [23505-224]
+org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: Unique index or primary key violation: "PUBLIC.PRIMARY_KEY_F ON PUBLIC.PATIENT(PATIENT_ID) VALUES ( /* 10 */ 'P200' )"; SQL statement:
+INSERT INTO PATIENT (PATIENT_ID, NAME, GENDER, DATE_OF_BIRTH, LOCATION) VALUES (?, ?, ?, ?, ?) [23505-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:520)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.index.Index.getDuplicateKeyException(Index.java:527)
+	at org.h2.mvstore.db.MVSecondaryIndex.checkUnique(MVSecondaryIndex.java:223)
+	at org.h2.mvstore.db.MVSecondaryIndex.add(MVSecondaryIndex.java:184)
+	at org.h2.mvstore.db.MVTable.addRow(MVTable.java:519)
+	at org.h2.command.dml.Insert.insertRows(Insert.java:174)
+	at org.h2.command.dml.Insert.update(Insert.java:135)
+	at org.h2.command.dml.DataChangeStatement.update(DataChangeStatement.java:74)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdateInternal(JdbcPreparedStatement.java:216)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdate(JdbcPreparedStatement.java:174)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.hospital.dao.PatientDAO.addPatient(PatientDAO.java:56)
+	at com.hospital.service.PatientService.addPatient(PatientService.java:44)
+	at com.hospital.service.PatientServiceTest.testDuplicatePatientId(PatientServiceTest.java:409)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-07-10 19:12:27.509 [main] ERROR c.h.exception.GlobalExceptionHandler - Patient Exception occurred: Failed to add patient: Unique index or primary key violation: "PUBLIC.PRIMARY_KEY_F ON PUBLIC.PATIENT(PATIENT_ID) VALUES ( /* 10 */ 'P200' )"; SQL statement:
+INSERT INTO PATIENT (PATIENT_ID, NAME, GENDER, DATE_OF_BIRTH, LOCATION) VALUES (?, ?, ?, ?, ?) [23505-224]
+com.hospital.exception.PatientException: Failed to add patient: Unique index or primary key violation: "PUBLIC.PRIMARY_KEY_F ON PUBLIC.PATIENT(PATIENT_ID) VALUES ( /* 10 */ 'P200' )"; SQL statement:
+INSERT INTO PATIENT (PATIENT_ID, NAME, GENDER, DATE_OF_BIRTH, LOCATION) VALUES (?, ?, ?, ?, ?) [23505-224]
+	at com.hospital.dao.PatientDAO.addPatient(PatientDAO.java:67)
+	at com.hospital.service.PatientService.addPatient(PatientService.java:44)
+	at com.hospital.service.PatientServiceTest.testDuplicatePatientId(PatientServiceTest.java:409)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: Unique index or primary key violation: "PUBLIC.PRIMARY_KEY_F ON PUBLIC.PATIENT(PATIENT_ID) VALUES ( /* 10 */ 'P200' )"; SQL statement:
+INSERT INTO PATIENT (PATIENT_ID, NAME, GENDER, DATE_OF_BIRTH, LOCATION) VALUES (?, ?, ?, ?, ?) [23505-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:520)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.index.Index.getDuplicateKeyException(Index.java:527)
+	at org.h2.mvstore.db.MVSecondaryIndex.checkUnique(MVSecondaryIndex.java:223)
+	at org.h2.mvstore.db.MVSecondaryIndex.add(MVSecondaryIndex.java:184)
+	at org.h2.mvstore.db.MVTable.addRow(MVTable.java:519)
+	at org.h2.command.dml.Insert.insertRows(Insert.java:174)
+	at org.h2.command.dml.Insert.update(Insert.java:135)
+	at org.h2.command.dml.DataChangeStatement.update(DataChangeStatement.java:74)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdateInternal(JdbcPreparedStatement.java:216)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdate(JdbcPreparedStatement.java:174)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.hospital.dao.PatientDAO.addPatient(PatientDAO.java:56)
+	... 30 common frames omitted
+Error: Failed to add patient: Unique index or primary key violation: "PUBLIC.PRIMARY_KEY_F ON PUBLIC.PATIENT(PATIENT_ID) VALUES ( /* 10 */ 'P200' )"; SQL statement:
+INSERT INTO PATIENT (PATIENT_ID, NAME, GENDER, DATE_OF_BIRTH, LOCATION) VALUES (?, ?, ?, ?, ?) [23505-224]
+2026-07-10 19:12:27.511 [main] INFO  com.hospital.service.PatientService - Searching patient by ID: P200
+2026-07-10 19:12:27.511 [main] DEBUG com.hospital.dao.PatientDAO - Patient P200 found in cache
+✓ Duplicate ID handling verified
+]]></system-out>
+  </testcase>
+  <testcase name="testSearchByInvalidDateFormat" classname="com.hospital.service.PatientServiceTest" time="0.006">
+    <system-out><![CDATA[2026-07-10 19:12:27.512 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.513 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.515 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.516 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.516 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Search by Invalid Date Format ---
+2026-07-10 19:12:27.519 [main] INFO  com.hospital.service.PatientService - Searching patients by date of birth: 2050-01-01
+2026-07-10 19:12:27.520 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.522 [main] INFO  com.hospital.dao.PatientDAO - Found 0 patients with date of birth: 2050-01-01 in 2 ms
+✓ Invalid date search handled correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testGetAllPatients" classname="com.hospital.service.PatientServiceTest" time="0.046">
+    <system-out><![CDATA[2026-07-10 19:12:27.524 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.525 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.526 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.529 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.530 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Get All Patients ---
+2026-07-10 19:12:27.531 [main] INFO  com.hospital.service.PatientService - Adding new patient: Alice Smith
+2026-07-10 19:12:27.531 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.554 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P010
+2026-07-10 19:12:27.556 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.556 [main] INFO  com.hospital.service.PatientService - Adding new patient: Bob Johnson
+2026-07-10 19:12:27.559 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.569 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P011
+2026-07-10 19:12:27.569 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.570 [main] INFO  com.hospital.service.PatientService - Retrieving all patients
+2026-07-10 19:12:27.570 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.573 [main] INFO  com.hospital.dao.PatientDAO - Retrieved 11 patients from database in 3 ms
+✓ Retrieved 11 patients successfully
+]]></system-out>
+  </testcase>
+  <testcase name="testUpdateNonExistentPatient" classname="com.hospital.service.PatientServiceTest" time="0.024">
+    <system-out><![CDATA[2026-07-10 19:12:27.575 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.576 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.577 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.578 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.579 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Update Non-Existent Patient ---
+2026-07-10 19:12:27.580 [main] INFO  com.hospital.service.PatientService - Updating patient with ID: P999
+2026-07-10 19:12:27.580 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.582 [main] WARN  com.hospital.dao.PatientDAO - No patient found to update with ID: P999
+2026-07-10 19:12:27.583 [main] ERROR c.h.exception.GlobalExceptionHandler - Patient Exception occurred: Patient not found with ID: P999
+com.hospital.exception.PatientException: Patient not found with ID: P999
+	at com.hospital.dao.PatientDAO.updatePatient(PatientDAO.java:320)
+	at com.hospital.service.PatientService.updatePatient(PatientService.java:187)
+	at com.hospital.service.PatientServiceTest.testUpdateNonExistentPatient(PatientServiceTest.java:306)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Error: Patient not found with ID: P999
+✓ Update non-existent patient handled gracefully
+]]></system-out>
+  </testcase>
+  <testcase name="testSearchPatientByDateOfBirth" classname="com.hospital.service.PatientServiceTest" time="0.036">
+    <system-out><![CDATA[2026-07-10 19:12:27.586 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.586 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.587 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.588 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.589 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Search Patient by Date of Birth ---
+2026-07-10 19:12:27.590 [main] INFO  com.hospital.service.PatientService - Adding new patient: James Miller
+2026-07-10 19:12:27.591 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.592 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P050
+2026-07-10 19:12:27.593 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.594 [main] INFO  com.hospital.service.PatientService - Searching patients by date of birth: 1991-04-10
+2026-07-10 19:12:27.595 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.600 [main] INFO  com.hospital.dao.PatientDAO - Found 1 patients with date of birth: 1991-04-10 in 4 ms
+✓ Patient found successfully by date of birth
+]]></system-out>
+  </testcase>
+  <testcase name="testAddPatientWithEmptyName" classname="com.hospital.service.PatientServiceTest" time="0.005">
+    <system-out><![CDATA[2026-07-10 19:12:27.606 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.607 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.612 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.614 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.615 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Add Patient with Empty Name ---
+2026-07-10 19:12:27.616 [main] INFO  com.hospital.service.PatientService - Adding new patient: 
+2026-07-10 19:12:27.616 [main] WARN  com.hospital.service.PatientService - Patient name is null or empty
+2026-07-10 19:12:27.616 [main] WARN  c.h.exception.GlobalExceptionHandler - Validation Error: Invalid patient data
+Validation Error: Invalid patient data
+✓ Patient with empty name rejected correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testAddValidPatient" classname="com.hospital.service.PatientServiceTest" time="0.005">
+    <system-out><![CDATA[2026-07-10 19:12:27.617 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.617 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.620 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.621 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.622 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Add Valid Patient ---
+2026-07-10 19:12:27.623 [main] INFO  com.hospital.service.PatientService - Adding new patient: John Doe
+2026-07-10 19:12:27.623 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.627 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P001
+2026-07-10 19:12:27.628 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.629 [main] INFO  com.hospital.service.PatientService - Searching patient by ID: P001
+2026-07-10 19:12:27.630 [main] DEBUG com.hospital.dao.PatientDAO - Patient P001 found in cache
+✓ Patient added successfully
+]]></system-out>
+  </testcase>
+  <testcase name="testMultipleSearchesInSequence" classname="com.hospital.service.PatientServiceTest" time="0.008">
+    <system-out><![CDATA[2026-07-10 19:12:27.633 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.635 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.640 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.645 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.654 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Multiple Searches in Sequence ---
+2026-07-10 19:12:27.655 [main] INFO  com.hospital.service.PatientService - Adding new patient: Sequential Patient
+2026-07-10 19:12:27.655 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.657 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P220
+2026-07-10 19:12:27.664 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.667 [main] INFO  com.hospital.service.PatientService - Searching patient by ID: P220
+2026-07-10 19:12:27.668 [main] DEBUG com.hospital.dao.PatientDAO - Patient P220 found in cache
+2026-07-10 19:12:27.670 [main] INFO  com.hospital.service.PatientService - Searching patients by name: Sequential
+2026-07-10 19:12:27.670 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.672 [main] INFO  com.hospital.dao.PatientDAO - Found 1 patients with name containing: Sequential in 2 ms
+2026-07-10 19:12:27.674 [main] INFO  com.hospital.service.PatientService - Searching patients by date of birth: 1992-03-15
+2026-07-10 19:12:27.675 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.676 [main] INFO  com.hospital.dao.PatientDAO - Found 1 patients with date of birth: 1992-03-15 in 1 ms
+✓ Multiple sequential searches work correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testSearchWithEmptyName" classname="com.hospital.service.PatientServiceTest" time="0.008">
+    <system-out><![CDATA[2026-07-10 19:12:27.681 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.682 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.687 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.687 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.688 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Search with Empty Name ---
+2026-07-10 19:12:27.689 [main] INFO  com.hospital.service.PatientService - Searching patients by name: 
+2026-07-10 19:12:27.690 [main] WARN  com.hospital.dao.PatientDAO - Attempt to search patient with null or empty name
+2026-07-10 19:12:27.690 [main] ERROR c.h.exception.GlobalExceptionHandler - Patient Exception occurred: Patient name cannot be null or empty
+com.hospital.exception.PatientException: Patient name cannot be null or empty
+	at com.hospital.dao.PatientDAO.searchPatientByName(PatientDAO.java:212)
+	at com.hospital.service.PatientService.searchPatientByName(PatientService.java:103)
+	at com.hospital.service.PatientServiceTest.testSearchWithEmptyName(PatientServiceTest.java:272)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Error: Patient name cannot be null or empty
+✓ Empty name search handled correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testVeryLongPatientName" classname="com.hospital.service.PatientServiceTest" time="0.026">
+    <system-out><![CDATA[2026-07-10 19:12:27.692 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.694 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.696 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.697 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.697 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Very Long Patient Name ---
+2026-07-10 19:12:27.700 [main] INFO  com.hospital.service.PatientService - Adding new patient: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+2026-07-10 19:12:27.704 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.706 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P211
+2026-07-10 19:12:27.707 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.708 [main] INFO  com.hospital.service.PatientService - Searching patient by ID: P211
+2026-07-10 19:12:27.708 [main] DEBUG com.hospital.dao.PatientDAO - Patient P211 found in cache
+✓ Very long patient name handled correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testSearchPatientByPartialName" classname="com.hospital.service.PatientServiceTest" time="0.003">
+    <system-out><![CDATA[2026-07-10 19:12:27.710 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.711 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.712 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.713 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.714 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Search Patient by Partial Name ---
+2026-07-10 19:12:27.715 [main] INFO  com.hospital.service.PatientService - Adding new patient: Sarah Davis
+2026-07-10 19:12:27.716 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.720 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P040
+2026-07-10 19:12:27.720 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.721 [main] INFO  com.hospital.service.PatientService - Searching patients by name: Sarah
+2026-07-10 19:12:27.721 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.723 [main] INFO  com.hospital.dao.PatientDAO - Found 1 patients with name containing: Sarah in 2 ms
+✓ Patient found successfully by partial name
+]]></system-out>
+  </testcase>
+  <testcase name="testMultiplePatientsWithSameDOB" classname="com.hospital.service.PatientServiceTest" time="0.005">
+    <system-out><![CDATA[2026-07-10 19:12:27.725 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.726 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.727 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.728 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.730 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Multiple Patients with Same DOB ---
+2026-07-10 19:12:27.731 [main] INFO  com.hospital.service.PatientService - Adding new patient: Patient A
+2026-07-10 19:12:27.732 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.733 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P090
+2026-07-10 19:12:27.735 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.736 [main] INFO  com.hospital.service.PatientService - Adding new patient: Patient B
+2026-07-10 19:12:27.736 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.738 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P091
+2026-07-10 19:12:27.738 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.739 [main] INFO  com.hospital.service.PatientService - Searching patients by date of birth: 1994-07-22
+2026-07-10 19:12:27.739 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.740 [main] INFO  com.hospital.dao.PatientDAO - Found 2 patients with date of birth: 1994-07-22 in 1 ms
+✓ Multiple patients with same DOB retrieved successfully
+]]></system-out>
+  </testcase>
+  <testcase name="testSearchNonExistentPatientId" classname="com.hospital.service.PatientServiceTest" time="0.002">
+    <system-out><![CDATA[2026-07-10 19:12:27.740 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.741 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.742 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.742 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.743 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Search Non-Existent Patient ID ---
+2026-07-10 19:12:27.743 [main] INFO  com.hospital.service.PatientService - Searching patient by ID: P999
+2026-07-10 19:12:27.743 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.744 [main] DEBUG com.hospital.dao.PatientDAO - Patient not found with ID: P999
+✓ Non-existent patient ID handled correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testAddPatientWithNullGender" classname="com.hospital.service.PatientServiceTest" time="0.004">
+    <system-out><![CDATA[2026-07-10 19:12:27.744 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.745 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.745 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.745 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.746 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Add Patient with Null Gender ---
+2026-07-10 19:12:27.746 [main] INFO  com.hospital.service.PatientService - Adding new patient: Test Patient
+2026-07-10 19:12:27.746 [main] WARN  com.hospital.service.PatientService - Patient gender is null or empty
+2026-07-10 19:12:27.746 [main] WARN  c.h.exception.GlobalExceptionHandler - Validation Error: Invalid patient data
+Validation Error: Invalid patient data
+✓ Patient with null gender rejected correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testAddPatientWithNullId" classname="com.hospital.service.PatientServiceTest" time="0.004">
+    <system-out><![CDATA[2026-07-10 19:12:27.747 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.747 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.747 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.748 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.748 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Add Patient with Null ID ---
+2026-07-10 19:12:27.748 [main] INFO  com.hospital.service.PatientService - Adding new patient: Test Patient
+2026-07-10 19:12:27.748 [main] WARN  com.hospital.service.PatientService - Patient ID is null or empty
+2026-07-10 19:12:27.748 [main] WARN  c.h.exception.GlobalExceptionHandler - Validation Error: Invalid patient data
+Validation Error: Invalid patient data
+✓ Patient with null ID rejected correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testCaseInsensitiveNameSearch" classname="com.hospital.service.PatientServiceTest" time="0.003">
+    <system-out><![CDATA[2026-07-10 19:12:27.749 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.749 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.750 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.750 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.751 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Case-Insensitive Name Search ---
+2026-07-10 19:12:27.751 [main] INFO  com.hospital.service.PatientService - Adding new patient: David Taylor
+2026-07-10 19:12:27.752 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.754 [main] INFO  com.hospital.dao.PatientDAO - Patient added successfully with ID: P080
+2026-07-10 19:12:27.754 [main] INFO  com.hospital.service.PatientService - Patient added successfully
+✓ Patient added successfully!
+2026-07-10 19:12:27.754 [main] INFO  com.hospital.service.PatientService - Searching patients by name: david
+2026-07-10 19:12:27.754 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.757 [main] INFO  com.hospital.dao.PatientDAO - Found 1 patients with name containing: david in 3 ms
+2026-07-10 19:12:27.757 [main] INFO  com.hospital.service.PatientService - Searching patients by name: DAVID
+2026-07-10 19:12:27.758 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.759 [main] INFO  com.hospital.dao.PatientDAO - Found 1 patients with name containing: DAVID in 1 ms
+2026-07-10 19:12:27.760 [main] INFO  com.hospital.service.PatientService - Searching patients by name: DaViD
+2026-07-10 19:12:27.760 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.762 [main] INFO  com.hospital.dao.PatientDAO - Found 1 patients with name containing: DaViD in 2 ms
+✓ Case-insensitive search works correctly
+]]></system-out>
+  </testcase>
+  <testcase name="testUpdateWithNullPatient" classname="com.hospital.service.PatientServiceTest" time="0.004">
+    <system-out><![CDATA[2026-07-10 19:12:27.763 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.763 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.764 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.764 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.765 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Update with Null Patient ---
+2026-07-10 19:12:27.766 [main] WARN  c.h.exception.GlobalExceptionHandler - Validation Error: Patient cannot be null
+Validation Error: Patient cannot be null
+✓ Null patient update handled gracefully
+]]></system-out>
+  </testcase>
+  <testcase name="testDeleteNonExistentPatient" classname="com.hospital.service.PatientServiceTest" time="0.012">
+    <system-out><![CDATA[2026-07-10 19:12:27.771 [main] INFO  com.hospital.config.DatabaseConfig - Initializing database schema
+2026-07-10 19:12:27.771 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.772 [main] INFO  com.hospital.config.DatabaseConfig - PATIENT table created or already exists
+2026-07-10 19:12:27.772 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.NAME created
+2026-07-10 19:12:27.773 [main] INFO  com.hospital.config.DatabaseConfig - Index on PATIENT.DATE_OF_BIRTH created
+
+--- Test: Delete Non-Existent Patient ---
+2026-07-10 19:12:27.774 [main] INFO  com.hospital.service.PatientService - Deleting patient with ID: P999
+2026-07-10 19:12:27.774 [main] DEBUG com.hospital.config.DatabaseConfig - Getting connection from HikariCP pool
+2026-07-10 19:12:27.775 [main] WARN  com.hospital.dao.PatientDAO - No patient found to delete with ID: P999
+2026-07-10 19:12:27.776 [main] ERROR c.h.exception.GlobalExceptionHandler - Patient Exception occurred: Patient not found with ID: P999
+com.hospital.exception.PatientException: Patient not found with ID: P999
+	at com.hospital.dao.PatientDAO.deletePatient(PatientDAO.java:403)
+	at com.hospital.service.PatientService.deletePatient(PatientService.java:206)
+	at com.hospital.service.PatientServiceTest.testDeleteNonExistentPatient(PatientServiceTest.java:318)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Error: Patient not found with ID: P999
+✓ Delete non-existent patient handled gracefully
+]]></system-out>
+  </testcase>
+</testsuite>

@@ -1,0 +1,193 @@
+version: '3.9'
+
+# ============================================================================
+# AI E-Commerce Platform - Local Development Environment
+# ============================================================================
+# 
+# Start with: docker-compose up -d
+# Stop with:  docker-compose down
+# View logs:  docker-compose logs -f <service-name>
+#
+# Services:
+#   - postgres (Database)
+#   - redis (Cache)
+#   - backend (FastAPI API)
+#   - frontend (React App)
+#   - pgadmin (Database Admin)
+#
+# ============================================================================
+
+services:
+  # ─────────────────────────────────────────────────────────────────────────
+  # PostgreSQL Database with pgvector
+  # ─────────────────────────────────────────────────────────────────────────
+  postgres:
+    image: pgvector/pgvector:pg15-latest
+    container_name: ecommerce-postgres
+    environment:
+      POSTGRES_USER: ecommerce_user
+      POSTGRES_PASSWORD: ecommerce_password
+      POSTGRES_DB: ecommerce_dev
+      POSTGRES_INITDB_ARGS: "-c shared_preload_libraries=vector"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./database/pgvector_setup.sql:/docker-entrypoint-initdb.d/02-pgvector.sql
+    networks:
+      - ecommerce-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecommerce_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Redis Cache
+  # ─────────────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: ecommerce-redis
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - ecommerce-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # pgAdmin - PostgreSQL Management UI
+  # ─────────────────────────────────────────────────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ecommerce-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: 'False'
+      PGADMIN_CONFIG_COOKIE_DEFAULT_SECURE: 'False'
+      PGADMIN_CONFIG_COOKIE_SAMESITE: 'Lax'
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # FastAPI Backend (will be built from Dockerfile in backend/)
+  # ─────────────────────────────────────────────────────────────────────────
+  # NOTE: Uncomment and configure when backend Dockerfile is ready
+  # backend:
+  #   build:
+  #     context: ./backend
+  #     dockerfile: Dockerfile
+  #   container_name: ecommerce-backend
+  #   environment:
+  #     DATABASE_URL: postgresql://ecommerce_user:ecommerce_password@postgres:5432/ecommerce_dev
+  #     REDIS_URL: redis://redis:6379/0
+  #     API_ENV: development
+  #     DEBUG: "true"
+  #     SECRET_KEY: dev-secret-key
+  #   ports:
+  #     - "8000:8000"
+  #   volumes:
+  #     - ./backend:/app/backend
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #   networks:
+  #     - ecommerce-network
+  #   command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+  #   restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # React Frontend (will be built from Dockerfile in frontend/)
+  # ─────────────────────────────────────────────────────────────────────────
+  # NOTE: Uncomment and configure when frontend Dockerfile is ready
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: ecommerce-frontend
+  #   environment:
+  #     VITE_API_BASE_URL: http://localhost:8000
+  #   ports:
+  #     - "5173:5173"
+  #   volumes:
+  #     - ./frontend:/app/frontend
+  #   depends_on:
+  #     - backend
+  #   networks:
+  #     - ecommerce-network
+  #   restart: unless-stopped
+
+# ─────────────────────────────────────────────────────────────────────────
+# Network Definition
+# ─────────────────────────────────────────────────────────────────────────
+networks:
+  ecommerce-network:
+    driver: bridge
+
+# ─────────────────────────────────────────────────────────────────────────
+# Volume Definitions
+# ─────────────────────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+# ============================================================================
+# COMMANDS FOR QUICK REFERENCE:
+# ============================================================================
+#
+# Start all services:
+#   docker-compose up -d
+#
+# View logs:
+#   docker-compose logs -f
+#   docker-compose logs -f postgres
+#   docker-compose logs -f redis
+#
+# Stop all services:
+#   docker-compose down
+#
+# Remove volumes (CAREFUL - loses data):
+#   docker-compose down -v
+#
+# Rebuild images:
+#   docker-compose build --no-cache
+#
+# Access PostgreSQL:
+#   psql postgresql://ecommerce_user:ecommerce_password@localhost:5432/ecommerce_dev
+#
+# Access pgAdmin:
+#   http://localhost:5050
+#   Email: admin@example.com
+#   Password: admin
+#
+# Access Redis:
+#   redis-cli -p 6379
+#
+# Access FastAPI Docs (when running):
+#   http://localhost:8000/docs
+#   http://localhost:8000/redoc
+#
+# Access React Frontend (when running):
+#   http://localhost:5173
+#
+# ============================================================================

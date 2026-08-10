@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PatientService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Hospital Management System</a> &gt; <a href="index.source.html" class="el_package">com.hospital.service</a> &gt; <span class="el_source">PatientService.java</span></div><h1>PatientService.java</h1><pre class="source lang-java linenums">package com.hospital.service;
+
+import com.hospital.dao.PatientDAO;
+import com.hospital.entity.Patient;
+import com.hospital.exception.GlobalExceptionHandler;
+import com.hospital.exception.PatientException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+/**
+ * Patient Service Layer
+ * Handles business logic for patient operations using Stream API
+ */
+public class PatientService {
+<span class="fc" id="L20">    private static final Logger logger = LoggerFactory.getLogger(PatientService.class);</span>
+    private final PatientDAO patientDAO;
+
+    // Constructor
+<span class="fc" id="L24">    public PatientService() {</span>
+<span class="fc" id="L25">        this.patientDAO = new PatientDAO();</span>
+<span class="fc" id="L26">        logger.info(&quot;PatientService initialized&quot;);</span>
+<span class="fc" id="L27">    }</span>
+
+    /**
+     * Adds a new patient with validation
+     *
+     * @param patient the Patient object to add
+     */
+    public void addPatient(Patient patient) {
+        try {
+<span class="fc" id="L36">            logger.info(&quot;Adding new patient: {}&quot;, patient.getName());</span>
+            
+            // Validation
+<span class="fc bfc" id="L39" title="All 2 branches covered.">            if (!validatePatient(patient)) {</span>
+<span class="fc" id="L40">                GlobalExceptionHandler.handleValidationError(&quot;Invalid patient data&quot;);</span>
+<span class="fc" id="L41">                return;</span>
+            }
+
+<span class="fc" id="L44">            patientDAO.addPatient(patient);</span>
+<span class="fc" id="L45">            logger.info(&quot;Patient added successfully&quot;);</span>
+<span class="fc" id="L46">            System.out.println(&quot;✓ Patient added successfully!&quot;);</span>
+
+<span class="fc" id="L48">        } catch (PatientException e) {</span>
+<span class="fc" id="L49">            GlobalExceptionHandler.handlePatientException(e);</span>
+<span class="nc" id="L50">        } catch (Exception e) {</span>
+<span class="nc" id="L51">            GlobalExceptionHandler.handleException(e);</span>
+<span class="fc" id="L52">        }</span>
+<span class="fc" id="L53">    }</span>
+
+    /**
+     * Retrieves all patients
+     *
+     * @return List of all patients
+     */
+    public List&lt;Patient&gt; getAllPatients() {
+        try {
+<span class="fc" id="L62">            logger.info(&quot;Retrieving all patients&quot;);</span>
+<span class="fc" id="L63">            return patientDAO.getAllPatients();</span>
+<span class="nc" id="L64">        } catch (PatientException e) {</span>
+<span class="nc" id="L65">            GlobalExceptionHandler.handlePatientException(e);</span>
+<span class="nc" id="L66">            return List.of();</span>
+<span class="nc" id="L67">        } catch (Exception e) {</span>
+<span class="nc" id="L68">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L69">            return List.of();</span>
+        }
+    }
+
+    /**
+     * Retrieves a patient by ID
+     *
+     * @param patientId the patient ID
+     * @return Optional containing the Patient if found
+     */
+    public Optional&lt;Patient&gt; getPatientById(String patientId) {
+        try {
+<span class="nc" id="L81">            logger.info(&quot;Retrieving patient with ID: {}&quot;, patientId);</span>
+<span class="nc" id="L82">            Patient patient = patientDAO.getPatientById(patientId);</span>
+<span class="nc" id="L83">            return Optional.ofNullable(patient);</span>
+<span class="nc" id="L84">        } catch (PatientException e) {</span>
+<span class="nc" id="L85">            GlobalExceptionHandler.handlePatientException(e);</span>
+<span class="nc" id="L86">            return Optional.empty();</span>
+<span class="nc" id="L87">        } catch (Exception e) {</span>
+<span class="nc" id="L88">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L89">            return Optional.empty();</span>
+        }
+    }
+
+    /**
+     * Searches patients by name using Stream API
+     * Performs case-insensitive search
+     *
+     * @param name the patient name to search for
+     * @return List of patients matching the name
+     */
+    public List&lt;Patient&gt; searchPatientByName(String name) {
+        try {
+<span class="fc" id="L102">            logger.info(&quot;Searching patients by name: {}&quot;, name);</span>
+<span class="fc" id="L103">            List&lt;Patient&gt; allPatients = patientDAO.searchPatientByName(name);</span>
+            
+            // Using Stream API for filtering and processing
+<span class="fc" id="L106">            return allPatients.stream()</span>
+<span class="pc bpc" id="L107" title="2 of 4 branches missed.">                    .filter(p -&gt; p.getName() != null &amp;&amp; !p.getName().isEmpty())</span>
+<span class="fc" id="L108">                    .collect(Collectors.toList());</span>
+                    
+<span class="fc" id="L110">        } catch (PatientException e) {</span>
+<span class="fc" id="L111">            GlobalExceptionHandler.handlePatientException(e);</span>
+<span class="fc" id="L112">            return List.of();</span>
+<span class="nc" id="L113">        } catch (Exception e) {</span>
+<span class="nc" id="L114">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L115">            return List.of();</span>
+        }
+    }
+
+    /**
+     * Searches patients by date of birth using Stream API
+     *
+     * @param dateOfBirth the date of birth to search for
+     * @return List of patients with matching date of birth
+     */
+    public List&lt;Patient&gt; searchPatientByDateOfBirth(LocalDate dateOfBirth) {
+        try {
+<span class="fc" id="L127">            logger.info(&quot;Searching patients by date of birth: {}&quot;, dateOfBirth);</span>
+<span class="fc" id="L128">            List&lt;Patient&gt; allPatients = patientDAO.searchPatientByDateOfBirth(dateOfBirth);</span>
+            
+            // Using Stream API for filtering
+<span class="fc" id="L131">            return allPatients.stream()</span>
+<span class="pc bpc" id="L132" title="2 of 4 branches missed.">                    .filter(p -&gt; p.getDateOfBirth() != null &amp;&amp; p.getDateOfBirth().equals(dateOfBirth))</span>
+<span class="fc" id="L133">                    .collect(Collectors.toList());</span>
+                    
+<span class="nc" id="L135">        } catch (PatientException e) {</span>
+<span class="nc" id="L136">            GlobalExceptionHandler.handlePatientException(e);</span>
+<span class="nc" id="L137">            return List.of();</span>
+<span class="nc" id="L138">        } catch (Exception e) {</span>
+<span class="nc" id="L139">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L140">            return List.of();</span>
+        }
+    }
+
+    /**
+     * Searches patients by patient ID using Stream API
+     *
+     * @param patientId the patient ID to search for
+     * @return Optional containing the Patient if found
+     */
+    public Optional&lt;Patient&gt; searchPatientById(String patientId) {
+        try {
+<span class="fc" id="L152">            logger.info(&quot;Searching patient by ID: {}&quot;, patientId);</span>
+<span class="fc" id="L153">            Patient patient = patientDAO.getPatientById(patientId);</span>
+            
+<span class="fc" id="L155">            return Optional.ofNullable(patient);</span>
+            
+<span class="nc" id="L157">        } catch (PatientException e) {</span>
+<span class="nc" id="L158">            GlobalExceptionHandler.handlePatientException(e);</span>
+<span class="nc" id="L159">            return Optional.empty();</span>
+<span class="nc" id="L160">        } catch (Exception e) {</span>
+<span class="nc" id="L161">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L162">            return Optional.empty();</span>
+        }
+    }
+
+    /**
+     * Updates an existing patient with validation
+     *
+     * @param patient the Patient object with updated information
+     */
+    public void updatePatient(Patient patient) {
+        try {
+            // Check for null first
+<span class="fc bfc" id="L174" title="All 2 branches covered.">            if (patient == null) {</span>
+<span class="fc" id="L175">                GlobalExceptionHandler.handleValidationError(&quot;Patient cannot be null&quot;);</span>
+<span class="fc" id="L176">                return;</span>
+            }
+            
+<span class="fc" id="L179">            logger.info(&quot;Updating patient with ID: {}&quot;, patient.getPatientId());</span>
+            
+            // Validation
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">            if (!validatePatient(patient)) {</span>
+<span class="nc" id="L183">                GlobalExceptionHandler.handleValidationError(&quot;Invalid patient data&quot;);</span>
+<span class="nc" id="L184">                return;</span>
+            }
+
+<span class="fc" id="L187">            patientDAO.updatePatient(patient);</span>
+<span class="fc" id="L188">            logger.info(&quot;Patient updated successfully&quot;);</span>
+<span class="fc" id="L189">            System.out.println(&quot;✓ Patient updated successfully!&quot;);</span>
+
+<span class="fc" id="L191">        } catch (PatientException e) {</span>
+<span class="fc" id="L192">            GlobalExceptionHandler.handlePatientException(e);</span>
+<span class="nc" id="L193">        } catch (Exception e) {</span>
+<span class="nc" id="L194">            GlobalExceptionHandler.handleException(e);</span>
+<span class="fc" id="L195">        }</span>
+<span class="fc" id="L196">    }</span>
+
+    /**
+     * Deletes a patient
+     *
+     * @param patientId the patient ID to delete
+     */
+    public void deletePatient(String patientId) {
+        try {
+<span class="fc" id="L205">            logger.info(&quot;Deleting patient with ID: {}&quot;, patientId);</span>
+<span class="fc" id="L206">            patientDAO.deletePatient(patientId);</span>
+<span class="fc" id="L207">            logger.info(&quot;Patient deleted successfully&quot;);</span>
+<span class="fc" id="L208">            System.out.println(&quot;✓ Patient deleted successfully!&quot;);</span>
+
+<span class="fc" id="L210">        } catch (PatientException e) {</span>
+<span class="fc" id="L211">            GlobalExceptionHandler.handlePatientException(e);</span>
+<span class="nc" id="L212">        } catch (Exception e) {</span>
+<span class="nc" id="L213">            GlobalExceptionHandler.handleException(e);</span>
+<span class="fc" id="L214">        }</span>
+<span class="fc" id="L215">    }</span>
+
+    /**
+     * Displays all patients in a formatted way using Stream API
+     */
+    public void displayAllPatients() {
+        try {
+<span class="nc" id="L222">            List&lt;Patient&gt; patients = getAllPatients();</span>
+            
+<span class="nc bnc" id="L224" title="All 2 branches missed.">            if (patients.isEmpty()) {</span>
+<span class="nc" id="L225">                System.out.println(&quot;No patients found in the system.&quot;);</span>
+<span class="nc" id="L226">                logger.info(&quot;No patients available to display&quot;);</span>
+<span class="nc" id="L227">                return;</span>
+            }
+
+<span class="nc" id="L230">            System.out.println(&quot;\n=== ALL PATIENTS ===&quot;);</span>
+<span class="nc" id="L231">            System.out.println(String.format(&quot;%-15s %-25s %-10s %-15s %-30s&quot;, </span>
+                    &quot;Patient ID&quot;, &quot;Name&quot;, &quot;Gender&quot;, &quot;DOB&quot;, &quot;Location&quot;));
+<span class="nc" id="L233">            System.out.println(&quot;=&quot;.repeat(95));</span>
+            
+<span class="nc" id="L235">            patients.stream()</span>
+<span class="nc" id="L236">                    .forEach(p -&gt; System.out.println(String.format(&quot;%-15s %-25s %-10s %-15s %-30s&quot;,</span>
+<span class="nc" id="L237">                            p.getPatientId(),</span>
+<span class="nc" id="L238">                            p.getName(),</span>
+<span class="nc" id="L239">                            p.getGender(),</span>
+<span class="nc" id="L240">                            p.getDateOfBirth(),</span>
+<span class="nc" id="L241">                            p.getLocation())));</span>
+            
+<span class="nc" id="L243">            System.out.println(&quot;=&quot;.repeat(95));</span>
+<span class="nc" id="L244">            System.out.println(&quot;Total Patients: &quot; + patients.size() + &quot;\n&quot;);</span>
+
+<span class="nc" id="L246">        } catch (Exception e) {</span>
+<span class="nc" id="L247">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L248">        }</span>
+<span class="nc" id="L249">    }</span>
+
+    /**
+     * Validates a patient object
+     *
+     * @param patient the Patient object to validate
+     * @return true if valid, false otherwise
+     */
+    private boolean validatePatient(Patient patient) {
+<span class="pc bpc" id="L258" title="1 of 2 branches missed.">        if (patient == null) {</span>
+<span class="nc" id="L259">            logger.warn(&quot;Patient is null&quot;);</span>
+<span class="nc" id="L260">            return false;</span>
+        }
+
+<span class="pc bpc" id="L263" title="1 of 4 branches missed.">        if (patient.getPatientId() == null || patient.getPatientId().trim().isEmpty()) {</span>
+<span class="fc" id="L264">            logger.warn(&quot;Patient ID is null or empty&quot;);</span>
+<span class="fc" id="L265">            return false;</span>
+        }
+
+<span class="pc bpc" id="L268" title="1 of 4 branches missed.">        if (patient.getName() == null || patient.getName().trim().isEmpty()) {</span>
+<span class="fc" id="L269">            logger.warn(&quot;Patient name is null or empty&quot;);</span>
+<span class="fc" id="L270">            return false;</span>
+        }
+
+<span class="pc bpc" id="L273" title="1 of 4 branches missed.">        if (patient.getGender() == null || patient.getGender().trim().isEmpty()) {</span>
+<span class="fc" id="L274">            logger.warn(&quot;Patient gender is null or empty&quot;);</span>
+<span class="fc" id="L275">            return false;</span>
+        }
+
+<span class="fc bfc" id="L278" title="All 2 branches covered.">        if (patient.getDateOfBirth() == null) {</span>
+<span class="fc" id="L279">            logger.warn(&quot;Patient date of birth is null&quot;);</span>
+<span class="fc" id="L280">            return false;</span>
+        }
+
+<span class="pc bpc" id="L283" title="2 of 4 branches missed.">        if (patient.getLocation() == null || patient.getLocation().trim().isEmpty()) {</span>
+<span class="nc" id="L284">            logger.warn(&quot;Patient location is null or empty&quot;);</span>
+<span class="nc" id="L285">            return false;</span>
+        }
+
+<span class="fc" id="L288">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

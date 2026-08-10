@@ -1,0 +1,9 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Hospital Management System,com.hospital.dao,PatientDAO,203,663,24,40,43,170,22,25,0,15
+Hospital Management System,com.hospital.app,HospitalManagementApp,563,0,31,0,186,0,36,0,17,0
+Hospital Management System,com.hospital.service,PatientService,179,232,13,23,63,69,15,18,3,12
+Hospital Management System,com.hospital.entity,Patient,4,145,7,9,0,34,7,16,0,15
+Hospital Management System,com.hospital.config,ConfigLoader,25,30,3,1,7,11,5,3,3,3
+Hospital Management System,com.hospital.config,DatabaseConfig,57,170,7,3,17,55,7,6,2,6
+Hospital Management System,com.hospital.exception,PatientException,0,9,0,0,0,4,0,2,0,2
+Hospital Management System,com.hospital.exception,GlobalExceptionHandler,27,25,0,0,7,7,3,3,3,3

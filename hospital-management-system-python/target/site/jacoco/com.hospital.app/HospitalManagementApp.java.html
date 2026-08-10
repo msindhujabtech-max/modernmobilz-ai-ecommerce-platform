@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HospitalManagementApp.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Hospital Management System</a> &gt; <a href="index.source.html" class="el_package">com.hospital.app</a> &gt; <span class="el_source">HospitalManagementApp.java</span></div><h1>HospitalManagementApp.java</h1><pre class="source lang-java linenums">package com.hospital.app;
+
+import com.hospital.config.DatabaseConfig;
+import com.hospital.entity.Patient;
+import com.hospital.exception.GlobalExceptionHandler;
+import com.hospital.service.PatientService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.List;
+import java.util.Optional;
+import java.util.Scanner;
+
+/**
+ * Hospital Management System - Main Application
+ * Provides an interactive menu-driven interface for managing patients
+ */
+<span class="nc" id="L21">public class HospitalManagementApp {</span>
+<span class="nc" id="L22">    private static final Logger logger = LoggerFactory.getLogger(HospitalManagementApp.class);</span>
+<span class="nc" id="L23">    private static final PatientService patientService = new PatientService();</span>
+<span class="nc" id="L24">    private static final Scanner scanner = new Scanner(System.in);</span>
+<span class="nc" id="L25">    private static final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;);</span>
+
+    public static void main(String[] args) {
+        try {
+<span class="nc" id="L29">            logger.info(&quot;Starting Hospital Management System&quot;);</span>
+            
+            // Initialize database
+<span class="nc" id="L32">            DatabaseConfig.initializeDatabase();</span>
+<span class="nc" id="L33">            logger.info(&quot;Database initialized successfully&quot;);</span>
+
+            // Display welcome message
+<span class="nc" id="L36">            displayWelcomeMessage();</span>
+
+            // Main menu loop
+<span class="nc" id="L39">            boolean running = true;</span>
+<span class="nc bnc" id="L40" title="All 2 branches missed.">            while (running) {</span>
+<span class="nc" id="L41">                displayMenu();</span>
+<span class="nc" id="L42">                running = handleMenuChoice();</span>
+            }
+
+<span class="nc" id="L45">            logger.info(&quot;Hospital Management System shutdown&quot;);</span>
+<span class="nc" id="L46">            System.out.println(&quot;\nThank you for using Hospital Management System. Goodbye!&quot;);</span>
+
+<span class="nc" id="L48">        } catch (Exception e) {</span>
+<span class="nc" id="L49">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L50">            logger.error(&quot;Application error: {}&quot;, e.getMessage(), e);</span>
+        } finally {
+            // Close resources
+<span class="nc bnc" id="L53" title="All 2 branches missed.">            if (scanner != null) {</span>
+<span class="nc" id="L54">                scanner.close();</span>
+            }
+            // Close the connection pool
+<span class="nc" id="L57">            DatabaseConfig.closePool();</span>
+        }
+<span class="nc" id="L59">    }</span>
+
+    /**
+     * Displays the welcome message
+     */
+    private static void displayWelcomeMessage() {
+<span class="nc" id="L65">        System.out.println(&quot;\n&quot; + &quot;=&quot;.repeat(60));</span>
+<span class="nc" id="L66">        System.out.println(&quot;     WELCOME TO HOSPITAL MANAGEMENT SYSTEM v1.0&quot;);</span>
+<span class="nc" id="L67">        System.out.println(&quot;=&quot;.repeat(60));</span>
+<span class="nc" id="L68">        System.out.println(&quot;A comprehensive system for managing patient information&quot;);</span>
+<span class="nc" id="L69">        System.out.println(&quot;=&quot;.repeat(60) + &quot;\n&quot;);</span>
+<span class="nc" id="L70">    }</span>
+
+    /**
+     * Displays the main menu
+     */
+    private static void displayMenu() {
+<span class="nc" id="L76">        System.out.println(&quot;\n=== MAIN MENU ===&quot;);</span>
+<span class="nc" id="L77">        System.out.println(&quot;1. Add New Patient&quot;);</span>
+<span class="nc" id="L78">        System.out.println(&quot;2. View All Patients&quot;);</span>
+<span class="nc" id="L79">        System.out.println(&quot;3. Search Patient by ID&quot;);</span>
+<span class="nc" id="L80">        System.out.println(&quot;4. Search Patient by Name&quot;);</span>
+<span class="nc" id="L81">        System.out.println(&quot;5. Search Patient by Date of Birth&quot;);</span>
+<span class="nc" id="L82">        System.out.println(&quot;6. Update Patient&quot;);</span>
+<span class="nc" id="L83">        System.out.println(&quot;7. Delete Patient&quot;);</span>
+<span class="nc" id="L84">        System.out.println(&quot;8. Exit&quot;);</span>
+<span class="nc" id="L85">        System.out.print(&quot;Please select an option (1-8): &quot;);</span>
+<span class="nc" id="L86">    }</span>
+
+    /**
+     * Handles menu choice and executes corresponding action
+     *
+     * @return true to continue running, false to exit
+     */
+    private static boolean handleMenuChoice() {
+        try {
+<span class="nc" id="L95">            String choice = scanner.nextLine().trim();</span>
+<span class="nc" id="L96">            logger.info(&quot;User selected menu option: {}&quot;, choice);</span>
+
+<span class="nc bnc" id="L98" title="All 9 branches missed.">            switch (choice) {</span>
+                case &quot;1&quot;:
+<span class="nc" id="L100">                    addNewPatient();</span>
+<span class="nc" id="L101">                    return true;</span>
+                case &quot;2&quot;:
+<span class="nc" id="L103">                    viewAllPatients();</span>
+<span class="nc" id="L104">                    return true;</span>
+                case &quot;3&quot;:
+<span class="nc" id="L106">                    searchPatientById();</span>
+<span class="nc" id="L107">                    return true;</span>
+                case &quot;4&quot;:
+<span class="nc" id="L109">                    searchPatientByName();</span>
+<span class="nc" id="L110">                    return true;</span>
+                case &quot;5&quot;:
+<span class="nc" id="L112">                    searchPatientByDOB();</span>
+<span class="nc" id="L113">                    return true;</span>
+                case &quot;6&quot;:
+<span class="nc" id="L115">                    updatePatient();</span>
+<span class="nc" id="L116">                    return true;</span>
+                case &quot;7&quot;:
+<span class="nc" id="L118">                    deletePatient();</span>
+<span class="nc" id="L119">                    return true;</span>
+                case &quot;8&quot;:
+<span class="nc" id="L121">                    logger.info(&quot;User initiated exit&quot;);</span>
+<span class="nc" id="L122">                    return false;</span>
+                default:
+<span class="nc" id="L124">                    System.out.println(&quot;Invalid choice! Please enter a number between 1 and 8.&quot;);</span>
+<span class="nc" id="L125">                    logger.warn(&quot;Invalid menu choice: {}&quot;, choice);</span>
+<span class="nc" id="L126">                    return true;</span>
+            }
+
+<span class="nc" id="L129">        } catch (Exception e) {</span>
+<span class="nc" id="L130">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L131">            return true;</span>
+        }
+    }
+
+    /**
+     * Handles adding a new patient
+     */
+    private static void addNewPatient() {
+        try {
+<span class="nc" id="L140">            logger.info(&quot;Adding new patient - collecting input&quot;);</span>
+<span class="nc" id="L141">            System.out.println(&quot;\n=== ADD NEW PATIENT ===&quot;);</span>
+
+<span class="nc" id="L143">            System.out.print(&quot;Enter Patient ID: &quot;);</span>
+<span class="nc" id="L144">            String patientId = scanner.nextLine().trim();</span>
+
+<span class="nc" id="L146">            System.out.print(&quot;Enter Patient Name: &quot;);</span>
+<span class="nc" id="L147">            String name = scanner.nextLine().trim();</span>
+
+<span class="nc" id="L149">            System.out.print(&quot;Enter Gender (M/F/Other): &quot;);</span>
+<span class="nc" id="L150">            String gender = scanner.nextLine().trim();</span>
+
+<span class="nc" id="L152">            System.out.print(&quot;Enter Date of Birth (yyyy-MM-dd): &quot;);</span>
+<span class="nc" id="L153">            String dobString = scanner.nextLine().trim();</span>
+<span class="nc" id="L154">            LocalDate dob = parseDate(dobString);</span>
+<span class="nc bnc" id="L155" title="All 2 branches missed.">            if (dob == null) return;</span>
+
+<span class="nc" id="L157">            System.out.print(&quot;Enter Location: &quot;);</span>
+<span class="nc" id="L158">            String location = scanner.nextLine().trim();</span>
+
+            // Create and save patient
+<span class="nc" id="L161">            Patient patient = new Patient(patientId, name, gender, dob, location);</span>
+<span class="nc" id="L162">            patientService.addPatient(patient);</span>
+
+<span class="nc" id="L164">        } catch (Exception e) {</span>
+<span class="nc" id="L165">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L166">        }</span>
+<span class="nc" id="L167">    }</span>
+
+    /**
+     * Handles viewing all patients
+     */
+    private static void viewAllPatients() {
+        try {
+<span class="nc" id="L174">            logger.info(&quot;Retrieving all patients&quot;);</span>
+<span class="nc" id="L175">            patientService.displayAllPatients();</span>
+<span class="nc" id="L176">        } catch (Exception e) {</span>
+<span class="nc" id="L177">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L178">        }</span>
+<span class="nc" id="L179">    }</span>
+
+    /**
+     * Handles searching patient by ID
+     */
+    private static void searchPatientById() {
+        try {
+<span class="nc" id="L186">            logger.info(&quot;Searching patient by ID&quot;);</span>
+<span class="nc" id="L187">            System.out.println(&quot;\n=== SEARCH PATIENT BY ID ===&quot;);</span>
+<span class="nc" id="L188">            System.out.print(&quot;Enter Patient ID: &quot;);</span>
+<span class="nc" id="L189">            String patientId = scanner.nextLine().trim();</span>
+
+<span class="nc" id="L191">            Optional&lt;Patient&gt; patient = patientService.searchPatientById(patientId);</span>
+<span class="nc bnc" id="L192" title="All 2 branches missed.">            if (patient.isPresent()) {</span>
+<span class="nc" id="L193">                System.out.println(&quot;\n✓ Patient Found:&quot;);</span>
+<span class="nc" id="L194">                System.out.println(formatPatientDetails(patient.get()));</span>
+            } else {
+<span class="nc" id="L196">                System.out.println(&quot;✗ Patient not found with ID: &quot; + patientId);</span>
+<span class="nc" id="L197">                logger.warn(&quot;Patient not found with ID: {}&quot;, patientId);</span>
+            }
+
+<span class="nc" id="L200">        } catch (Exception e) {</span>
+<span class="nc" id="L201">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L202">        }</span>
+<span class="nc" id="L203">    }</span>
+
+    /**
+     * Handles searching patients by name
+     */
+    private static void searchPatientByName() {
+        try {
+<span class="nc" id="L210">            logger.info(&quot;Searching patient by name&quot;);</span>
+<span class="nc" id="L211">            System.out.println(&quot;\n=== SEARCH PATIENT BY NAME ===&quot;);</span>
+<span class="nc" id="L212">            System.out.print(&quot;Enter Patient Name (or partial name): &quot;);</span>
+<span class="nc" id="L213">            String name = scanner.nextLine().trim();</span>
+
+<span class="nc" id="L215">            List&lt;Patient&gt; patients = patientService.searchPatientByName(name);</span>
+<span class="nc bnc" id="L216" title="All 2 branches missed.">            if (patients.isEmpty()) {</span>
+<span class="nc" id="L217">                System.out.println(&quot;✗ No patients found with name containing: &quot; + name);</span>
+<span class="nc" id="L218">                logger.info(&quot;No patients found with name: {}&quot;, name);</span>
+            } else {
+<span class="nc" id="L220">                System.out.println(&quot;\n✓ &quot; + patients.size() + &quot; Patient(s) Found:&quot;);</span>
+<span class="nc" id="L221">                patients.forEach(p -&gt; System.out.println(formatPatientDetails(p)));</span>
+            }
+
+<span class="nc" id="L224">        } catch (Exception e) {</span>
+<span class="nc" id="L225">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L226">        }</span>
+<span class="nc" id="L227">    }</span>
+
+    /**
+     * Handles searching patients by date of birth
+     */
+    private static void searchPatientByDOB() {
+        try {
+<span class="nc" id="L234">            logger.info(&quot;Searching patient by date of birth&quot;);</span>
+<span class="nc" id="L235">            System.out.println(&quot;\n=== SEARCH PATIENT BY DATE OF BIRTH ===&quot;);</span>
+<span class="nc" id="L236">            System.out.print(&quot;Enter Date of Birth (yyyy-MM-dd): &quot;);</span>
+<span class="nc" id="L237">            String dobString = scanner.nextLine().trim();</span>
+
+<span class="nc" id="L239">            LocalDate dob = parseDate(dobString);</span>
+<span class="nc bnc" id="L240" title="All 2 branches missed.">            if (dob == null) return;</span>
+
+<span class="nc" id="L242">            List&lt;Patient&gt; patients = patientService.searchPatientByDateOfBirth(dob);</span>
+<span class="nc bnc" id="L243" title="All 2 branches missed.">            if (patients.isEmpty()) {</span>
+<span class="nc" id="L244">                System.out.println(&quot;✗ No patients found with DOB: &quot; + dob);</span>
+<span class="nc" id="L245">                logger.info(&quot;No patients found with DOB: {}&quot;, dob);</span>
+            } else {
+<span class="nc" id="L247">                System.out.println(&quot;\n✓ &quot; + patients.size() + &quot; Patient(s) Found:&quot;);</span>
+<span class="nc" id="L248">                patients.forEach(p -&gt; System.out.println(formatPatientDetails(p)));</span>
+            }
+
+<span class="nc" id="L251">        } catch (Exception e) {</span>
+<span class="nc" id="L252">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L253">        }</span>
+<span class="nc" id="L254">    }</span>
+
+    /**
+     * Handles updating a patient
+     */
+    private static void updatePatient() {
+        try {
+<span class="nc" id="L261">            logger.info(&quot;Updating patient - collecting input&quot;);</span>
+<span class="nc" id="L262">            System.out.println(&quot;\n=== UPDATE PATIENT ===&quot;);</span>
+
+<span class="nc" id="L264">            System.out.print(&quot;Enter Patient ID to update: &quot;);</span>
+<span class="nc" id="L265">            String patientId = scanner.nextLine().trim();</span>
+
+            // Check if patient exists
+<span class="nc" id="L268">            Optional&lt;Patient&gt; existingPatient = patientService.searchPatientById(patientId);</span>
+<span class="nc bnc" id="L269" title="All 2 branches missed.">            if (existingPatient.isEmpty()) {</span>
+<span class="nc" id="L270">                System.out.println(&quot;✗ Patient not found with ID: &quot; + patientId);</span>
+<span class="nc" id="L271">                logger.warn(&quot;Patient not found for update with ID: {}&quot;, patientId);</span>
+<span class="nc" id="L272">                return;</span>
+            }
+
+<span class="nc" id="L275">            System.out.println(&quot;Current Patient Details:&quot;);</span>
+<span class="nc" id="L276">            System.out.println(formatPatientDetails(existingPatient.get()));</span>
+
+<span class="nc" id="L278">            System.out.print(&quot;\nEnter New Patient Name: &quot;);</span>
+<span class="nc" id="L279">            String name = scanner.nextLine().trim();</span>
+
+<span class="nc" id="L281">            System.out.print(&quot;Enter New Gender (M/F/Other): &quot;);</span>
+<span class="nc" id="L282">            String gender = scanner.nextLine().trim();</span>
+
+<span class="nc" id="L284">            System.out.print(&quot;Enter New Date of Birth (yyyy-MM-dd): &quot;);</span>
+<span class="nc" id="L285">            String dobString = scanner.nextLine().trim();</span>
+<span class="nc" id="L286">            LocalDate dob = parseDate(dobString);</span>
+<span class="nc bnc" id="L287" title="All 2 branches missed.">            if (dob == null) return;</span>
+
+<span class="nc" id="L289">            System.out.print(&quot;Enter New Location: &quot;);</span>
+<span class="nc" id="L290">            String location = scanner.nextLine().trim();</span>
+
+            // Update patient
+<span class="nc" id="L293">            Patient updatedPatient = new Patient(patientId, name, gender, dob, location);</span>
+<span class="nc" id="L294">            patientService.updatePatient(updatedPatient);</span>
+
+<span class="nc" id="L296">        } catch (Exception e) {</span>
+<span class="nc" id="L297">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L298">        }</span>
+<span class="nc" id="L299">    }</span>
+
+    /**
+     * Handles deleting a patient
+     */
+    private static void deletePatient() {
+        try {
+<span class="nc" id="L306">            logger.info(&quot;Deleting patient - collecting input&quot;);</span>
+<span class="nc" id="L307">            System.out.println(&quot;\n=== DELETE PATIENT ===&quot;);</span>
+
+<span class="nc" id="L309">            System.out.print(&quot;Enter Patient ID to delete: &quot;);</span>
+<span class="nc" id="L310">            String patientId = scanner.nextLine().trim();</span>
+
+            // Confirm deletion
+<span class="nc" id="L313">            System.out.print(&quot;Are you sure you want to delete this patient? (yes/no): &quot;);</span>
+<span class="nc" id="L314">            String confirmation = scanner.nextLine().trim().toLowerCase();</span>
+
+<span class="nc bnc" id="L316" title="All 4 branches missed.">            if (confirmation.equals(&quot;yes&quot;) || confirmation.equals(&quot;y&quot;)) {</span>
+<span class="nc" id="L317">                patientService.deletePatient(patientId);</span>
+            } else {
+<span class="nc" id="L319">                System.out.println(&quot;✗ Deletion cancelled.&quot;);</span>
+<span class="nc" id="L320">                logger.info(&quot;User cancelled patient deletion&quot;);</span>
+            }
+
+<span class="nc" id="L323">        } catch (Exception e) {</span>
+<span class="nc" id="L324">            GlobalExceptionHandler.handleException(e);</span>
+<span class="nc" id="L325">        }</span>
+<span class="nc" id="L326">    }</span>
+
+    /**
+     * Parses a date string with error handling
+     *
+     * @param dateString the date string to parse
+     * @return LocalDate object, or null if parsing fails
+     */
+    private static LocalDate parseDate(String dateString) {
+        try {
+<span class="nc" id="L336">            return LocalDate.parse(dateString, dateFormatter);</span>
+<span class="nc" id="L337">        } catch (DateTimeParseException e) {</span>
+<span class="nc" id="L338">            System.out.println(&quot;✗ Invalid date format! Please use yyyy-MM-dd format.&quot;);</span>
+<span class="nc" id="L339">            logger.warn(&quot;Date parsing error: {}&quot;, e.getMessage());</span>
+<span class="nc" id="L340">            return null;</span>
+        }
+    }
+
+    /**
+     * Formats patient details for display
+     *
+     * @param patient the Patient object to format
+     * @return formatted patient details string
+     */
+    private static String formatPatientDetails(Patient patient) {
+<span class="nc" id="L351">        return String.format(</span>
+                &quot;  ID: %s | Name: %s | Gender: %s | DOB: %s | Location: %s&quot;,
+<span class="nc" id="L353">                patient.getPatientId(),</span>
+<span class="nc" id="L354">                patient.getName(),</span>
+<span class="nc" id="L355">                patient.getGender(),</span>
+<span class="nc" id="L356">                patient.getDateOfBirth(),</span>
+<span class="nc" id="L357">                patient.getLocation()</span>
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

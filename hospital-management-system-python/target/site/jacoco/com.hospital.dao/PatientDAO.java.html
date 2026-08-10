@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PatientDAO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Hospital Management System</a> &gt; <a href="index.source.html" class="el_package">com.hospital.dao</a> &gt; <span class="el_source">PatientDAO.java</span></div><h1>PatientDAO.java</h1><pre class="source lang-java linenums">package com.hospital.dao;
+
+import com.hospital.config.DatabaseConfig;
+import com.hospital.entity.Patient;
+import com.hospital.exception.PatientException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.sql.*;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Patient Data Access Object (DAO) with Performance Optimizations
+ * Handles all database operations related to Patient entity
+ * 
+ * Performance Features:
+ * - In-Memory Caching: Caches frequently accessed patients (ID-based)
+ * - Connection Pooling: Leverages HikariCP for connection reuse
+ * - Batch Operations: Support for bulk insert/update/delete
+ * - Query Optimization: Strategic use of indexes and prepared statements
+ * - LRU Cache: Limited size cache with LRU eviction policy
+ */
+<span class="fc" id="L25">public class PatientDAO {</span>
+<span class="fc" id="L26">    private static final Logger logger = LoggerFactory.getLogger(PatientDAO.class);</span>
+    
+    // In-memory cache for patients by ID (Thread-safe using ConcurrentHashMap)
+<span class="fc" id="L29">    private static final Map&lt;String, Patient&gt; patientCache = new ConcurrentHashMap&lt;&gt;();</span>
+    private static final int MAX_CACHE_SIZE = 1000; // Configurable cache size
+    private static final boolean CACHE_ENABLED = true;
+
+    /**
+     * Adds a new patient to the database
+     * 
+     * @param patient the Patient object to add
+     * @throws PatientException if patient addition fails
+     */
+    public void addPatient(Patient patient) throws PatientException {
+<span class="pc bpc" id="L40" title="3 of 6 branches missed.">        if (patient == null || patient.getPatientId() == null || patient.getPatientId().isEmpty()) {</span>
+<span class="nc" id="L41">            logger.warn(&quot;Attempt to add patient with null or empty patient ID&quot;);</span>
+<span class="nc" id="L42">            throw new PatientException(&quot;Patient ID cannot be null or empty&quot;);</span>
+        }
+
+<span class="fc" id="L45">        String sql = &quot;INSERT INTO PATIENT (PATIENT_ID, NAME, GENDER, DATE_OF_BIRTH, LOCATION) VALUES (?, ?, ?, ?, ?)&quot;;</span>
+        
+<span class="fc" id="L47">        try (Connection connection = DatabaseConfig.getConnection();</span>
+<span class="fc" id="L48">             PreparedStatement pstmt = connection.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L50">            pstmt.setString(1, patient.getPatientId());</span>
+<span class="fc" id="L51">            pstmt.setString(2, patient.getName());</span>
+<span class="fc" id="L52">            pstmt.setString(3, patient.getGender());</span>
+<span class="fc" id="L53">            pstmt.setDate(4, java.sql.Date.valueOf(patient.getDateOfBirth()));</span>
+<span class="fc" id="L54">            pstmt.setString(5, patient.getLocation());</span>
+
+<span class="fc" id="L56">            int rowsInserted = pstmt.executeUpdate();</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">            if (rowsInserted &gt; 0) {</span>
+<span class="fc" id="L58">                logger.info(&quot;Patient added successfully with ID: {}&quot;, patient.getPatientId());</span>
+                // Update cache
+                if (CACHE_ENABLED) {
+<span class="fc" id="L61">                    cachePatient(patient);</span>
+                }
+            }
+
+<span class="fc" id="L65">        } catch (SQLException e) {</span>
+<span class="fc" id="L66">            logger.error(&quot;Error adding patient: {}&quot;, e.getMessage(), e);</span>
+<span class="fc" id="L67">            throw new PatientException(&quot;Failed to add patient: &quot; + e.getMessage(), e);</span>
+<span class="fc" id="L68">        }</span>
+<span class="fc" id="L69">    }</span>
+
+    /**
+     * Batch insert multiple patients - much faster for bulk operations
+     * 
+     * @param patients List of Patient objects to add
+     * @throws PatientException if batch operation fails
+     */
+    public void addPatientsBatch(List&lt;Patient&gt; patients) throws PatientException {
+<span class="pc bpc" id="L78" title="2 of 4 branches missed.">        if (patients == null || patients.isEmpty()) {</span>
+<span class="nc" id="L79">            throw new PatientException(&quot;Patient list cannot be null or empty&quot;);</span>
+        }
+
+<span class="fc" id="L82">        String sql = &quot;INSERT INTO PATIENT (PATIENT_ID, NAME, GENDER, DATE_OF_BIRTH, LOCATION) VALUES (?, ?, ?, ?, ?)&quot;;</span>
+<span class="fc" id="L83">        long startTime = System.currentTimeMillis();</span>
+        
+<span class="fc" id="L85">        try (Connection connection = DatabaseConfig.getConnection();</span>
+<span class="fc" id="L86">             PreparedStatement pstmt = connection.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L88">            connection.setAutoCommit(false);</span>
+            
+<span class="fc bfc" id="L90" title="All 2 branches covered.">            for (Patient patient : patients) {</span>
+<span class="pc bpc" id="L91" title="2 of 4 branches missed.">                if (patient.getPatientId() == null || patient.getPatientId().isEmpty()) {</span>
+<span class="nc" id="L92">                    throw new PatientException(&quot;Patient ID cannot be null or empty&quot;);</span>
+                }
+                
+<span class="fc" id="L95">                pstmt.setString(1, patient.getPatientId());</span>
+<span class="fc" id="L96">                pstmt.setString(2, patient.getName());</span>
+<span class="fc" id="L97">                pstmt.setString(3, patient.getGender());</span>
+<span class="fc" id="L98">                pstmt.setDate(4, java.sql.Date.valueOf(patient.getDateOfBirth()));</span>
+<span class="fc" id="L99">                pstmt.setString(5, patient.getLocation());</span>
+<span class="fc" id="L100">                pstmt.addBatch();</span>
+<span class="fc" id="L101">            }</span>
+
+<span class="fc" id="L103">            int[] results = pstmt.executeBatch();</span>
+<span class="fc" id="L104">            connection.commit();</span>
+<span class="fc" id="L105">            connection.setAutoCommit(true);</span>
+            
+<span class="fc" id="L107">            logger.info(&quot;Batch insert completed: {} patients inserted in {} ms&quot;, </span>
+<span class="fc" id="L108">                results.length, System.currentTimeMillis() - startTime);</span>
+            
+            // Update cache
+            if (CACHE_ENABLED) {
+<span class="fc" id="L112">                patients.forEach(this::cachePatient);</span>
+            }
+
+<span class="nc" id="L115">        } catch (SQLException e) {</span>
+<span class="nc" id="L116">            logger.error(&quot;Error in batch insert: {}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L117">            throw new PatientException(&quot;Failed to batch insert patients: &quot; + e.getMessage(), e);</span>
+<span class="fc" id="L118">        }</span>
+<span class="fc" id="L119">    }</span>
+
+    /**
+     * Retrieves a patient by patient ID (checks cache first)
+     * 
+     * @param patientId the patient ID
+     * @return Patient object if found, null otherwise
+     * @throws PatientException if retrieval fails
+     */
+    public Patient getPatientById(String patientId) throws PatientException {
+<span class="pc bpc" id="L129" title="2 of 4 branches missed.">        if (patientId == null || patientId.isEmpty()) {</span>
+<span class="nc" id="L130">            logger.warn(&quot;Attempt to retrieve patient with null or empty patient ID&quot;);</span>
+<span class="nc" id="L131">            throw new PatientException(&quot;Patient ID cannot be null or empty&quot;);</span>
+        }
+
+        // Check cache first for performance
+<span class="fc bfc" id="L135" title="All 2 branches covered.">        if (CACHE_ENABLED &amp;&amp; patientCache.containsKey(patientId)) {</span>
+<span class="fc" id="L136">            logger.debug(&quot;Patient {} found in cache&quot;, patientId);</span>
+<span class="fc" id="L137">            return patientCache.get(patientId);</span>
+        }
+
+<span class="fc" id="L140">        String sql = &quot;SELECT * FROM PATIENT WHERE PATIENT_ID = ?&quot;;</span>
+        
+<span class="fc" id="L142">        try (Connection connection = DatabaseConfig.getConnection();</span>
+<span class="fc" id="L143">             PreparedStatement pstmt = connection.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L145">            pstmt.setString(1, patientId);</span>
+<span class="fc" id="L146">            ResultSet rs = pstmt.executeQuery();</span>
+
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">            if (rs.next()) {</span>
+<span class="nc" id="L149">                logger.debug(&quot;Patient found in database with ID: {}&quot;, patientId);</span>
+<span class="nc" id="L150">                Patient patient = mapRowToPatient(rs);</span>
+                // Cache the patient
+                if (CACHE_ENABLED) {
+<span class="nc" id="L153">                    cachePatient(patient);</span>
+                }
+<span class="nc" id="L155">                return patient;</span>
+            } else {
+<span class="fc" id="L157">                logger.debug(&quot;Patient not found with ID: {}&quot;, patientId);</span>
+<span class="fc" id="L158">                return null;</span>
+            }
+
+<span class="nc bnc" id="L161" title="All 4 branches missed.">        } catch (SQLException e) {</span>
+<span class="nc" id="L162">            logger.error(&quot;Error retrieving patient: {}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L163">            throw new PatientException(&quot;Failed to retrieve patient: &quot; + e.getMessage(), e);</span>
+        }
+    }
+
+    /**
+     * Retrieves all patients from the database
+     * 
+     * @return List of Patient objects
+     * @throws PatientException if retrieval fails
+     */
+    public List&lt;Patient&gt; getAllPatients() throws PatientException {
+<span class="fc" id="L174">        String sql = &quot;SELECT * FROM PATIENT&quot;;</span>
+<span class="fc" id="L175">        List&lt;Patient&gt; patients = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L176">        long startTime = System.currentTimeMillis();</span>
+
+<span class="fc" id="L178">        try (Connection connection = DatabaseConfig.getConnection();</span>
+<span class="fc" id="L179">             Statement stmt = connection.createStatement();</span>
+<span class="fc" id="L180">             ResultSet rs = stmt.executeQuery(sql)) {</span>
+
+<span class="fc bfc" id="L182" title="All 2 branches covered.">            while (rs.next()) {</span>
+<span class="fc" id="L183">                Patient patient = mapRowToPatient(rs);</span>
+<span class="fc" id="L184">                patients.add(patient);</span>
+                // Cache each patient
+                if (CACHE_ENABLED) {
+<span class="fc" id="L187">                    cachePatient(patient);</span>
+                }
+<span class="fc" id="L189">            }</span>
+
+<span class="fc" id="L191">            logger.info(&quot;Retrieved {} patients from database in {} ms&quot;, </span>
+<span class="fc" id="L192">                patients.size(), System.currentTimeMillis() - startTime);</span>
+<span class="fc" id="L193">            return patients;</span>
+
+<span class="nc" id="L195">        } catch (SQLException e) {</span>
+<span class="nc" id="L196">            logger.error(&quot;Error retrieving all patients: {}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L197">            throw new PatientException(&quot;Failed to retrieve patients: &quot; + e.getMessage(), e);</span>
+        }
+    }
+
+    /**
+     * Searches patients by name (case-insensitive)
+     * Uses indexed search for better performance
+     * 
+     * @param name the patient name (partial match supported)
+     * @return List of Patient objects matching the name
+     * @throws PatientException if search fails
+     */
+    public List&lt;Patient&gt; searchPatientByName(String name) throws PatientException {
+<span class="fc bfc" id="L210" title="All 4 branches covered.">        if (name == null || name.isEmpty()) {</span>
+<span class="fc" id="L211">            logger.warn(&quot;Attempt to search patient with null or empty name&quot;);</span>
+<span class="fc" id="L212">            throw new PatientException(&quot;Patient name cannot be null or empty&quot;);</span>
+        }
+
+        // Search pattern optimized for index usage
+<span class="fc" id="L216">        String sql = &quot;SELECT * FROM PATIENT WHERE UPPER(NAME) LIKE UPPER(?)&quot;;</span>
+<span class="fc" id="L217">        List&lt;Patient&gt; patients = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L218">        long startTime = System.currentTimeMillis();</span>
+
+<span class="fc" id="L220">        try (Connection connection = DatabaseConfig.getConnection();</span>
+<span class="fc" id="L221">             PreparedStatement pstmt = connection.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L223">            pstmt.setString(1, &quot;%&quot; + name + &quot;%&quot;);</span>
+<span class="fc" id="L224">            ResultSet rs = pstmt.executeQuery();</span>
+
+<span class="fc bfc" id="L226" title="All 2 branches covered.">            while (rs.next()) {</span>
+<span class="fc" id="L227">                Patient patient = mapRowToPatient(rs);</span>
+<span class="fc" id="L228">                patients.add(patient);</span>
+                // Cache results
+                if (CACHE_ENABLED) {
+<span class="fc" id="L231">                    cachePatient(patient);</span>
+                }
+<span class="fc" id="L233">            }</span>
+
+<span class="fc" id="L235">            logger.info(&quot;Found {} patients with name containing: {} in {} ms&quot;, </span>
+<span class="fc" id="L236">                patients.size(), name, System.currentTimeMillis() - startTime);</span>
+<span class="fc" id="L237">            return patients;</span>
+
+<span class="nc" id="L239">        } catch (SQLException e) {</span>
+<span class="nc" id="L240">            logger.error(&quot;Error searching patients by name: {}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L241">            throw new PatientException(&quot;Failed to search patients: &quot; + e.getMessage(), e);</span>
+        }
+    }
+
+    /**
+     * Searches patients by date of birth
+     * Uses dedicated index on DATE_OF_BIRTH for performance
+     * 
+     * @param dateOfBirth the date of birth
+     * @return List of Patient objects with the matching date of birth
+     * @throws PatientException if search fails
+     */
+    public List&lt;Patient&gt; searchPatientByDateOfBirth(LocalDate dateOfBirth) throws PatientException {
+<span class="pc bpc" id="L254" title="1 of 2 branches missed.">        if (dateOfBirth == null) {</span>
+<span class="nc" id="L255">            logger.warn(&quot;Attempt to search patient with null date of birth&quot;);</span>
+<span class="nc" id="L256">            throw new PatientException(&quot;Date of birth cannot be null&quot;);</span>
+        }
+
+<span class="fc" id="L259">        String sql = &quot;SELECT * FROM PATIENT WHERE DATE_OF_BIRTH = ?&quot;;</span>
+<span class="fc" id="L260">        List&lt;Patient&gt; patients = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L261">        long startTime = System.currentTimeMillis();</span>
+
+<span class="fc" id="L263">        try (Connection connection = DatabaseConfig.getConnection();</span>
+<span class="fc" id="L264">             PreparedStatement pstmt = connection.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L266">            pstmt.setDate(1, java.sql.Date.valueOf(dateOfBirth));</span>
+<span class="fc" id="L267">            ResultSet rs = pstmt.executeQuery();</span>
+
+<span class="fc bfc" id="L269" title="All 2 branches covered.">            while (rs.next()) {</span>
+<span class="fc" id="L270">                Patient patient = mapRowToPatient(rs);</span>
+<span class="fc" id="L271">                patients.add(patient);</span>
+                // Cache results
+                if (CACHE_ENABLED) {
+<span class="fc" id="L274">                    cachePatient(patient);</span>
+                }
+<span class="fc" id="L276">            }</span>
+
+<span class="fc" id="L278">            logger.info(&quot;Found {} patients with date of birth: {} in {} ms&quot;, </span>
+<span class="fc" id="L279">                patients.size(), dateOfBirth, System.currentTimeMillis() - startTime);</span>
+<span class="fc" id="L280">            return patients;</span>
+
+<span class="nc" id="L282">        } catch (SQLException e) {</span>
+<span class="nc" id="L283">            logger.error(&quot;Error searching patients by DOB: {}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L284">            throw new PatientException(&quot;Failed to search patients: &quot; + e.getMessage(), e);</span>
+        }
+    }
+
+    /**
+     * Updates an existing patient
+     * 
+     * @param patient the Patient object with updated information
+     * @throws PatientException if update fails
+     */
+    public void updatePatient(Patient patient) throws PatientException {
+<span class="pc bpc" id="L295" title="3 of 6 branches missed.">        if (patient == null || patient.getPatientId() == null || patient.getPatientId().isEmpty()) {</span>
+<span class="nc" id="L296">            logger.warn(&quot;Attempt to update patient with null or empty patient ID&quot;);</span>
+<span class="nc" id="L297">            throw new PatientException(&quot;Patient ID cannot be null or empty&quot;);</span>
+        }
+
+<span class="fc" id="L300">        String sql = &quot;UPDATE PATIENT SET NAME = ?, GENDER = ?, DATE_OF_BIRTH = ?, LOCATION = ? WHERE PATIENT_ID = ?&quot;;</span>
+
+<span class="fc" id="L302">        try (Connection connection = DatabaseConfig.getConnection();</span>
+<span class="fc" id="L303">             PreparedStatement pstmt = connection.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L305">            pstmt.setString(1, patient.getName());</span>
+<span class="fc" id="L306">            pstmt.setString(2, patient.getGender());</span>
+<span class="fc" id="L307">            pstmt.setDate(3, java.sql.Date.valueOf(patient.getDateOfBirth()));</span>
+<span class="fc" id="L308">            pstmt.setString(4, patient.getLocation());</span>
+<span class="fc" id="L309">            pstmt.setString(5, patient.getPatientId());</span>
+
+<span class="fc" id="L311">            int rowsUpdated = pstmt.executeUpdate();</span>
+<span class="fc bfc" id="L312" title="All 2 branches covered.">            if (rowsUpdated &gt; 0) {</span>
+<span class="fc" id="L313">                logger.info(&quot;Patient updated successfully with ID: {}&quot;, patient.getPatientId());</span>
+                // Update cache
+                if (CACHE_ENABLED) {
+<span class="fc" id="L316">                    cachePatient(patient);</span>
+                }
+            } else {
+<span class="fc" id="L319">                logger.warn(&quot;No patient found to update with ID: {}&quot;, patient.getPatientId());</span>
+<span class="fc" id="L320">                throw new PatientException(&quot;Patient not found with ID: &quot; + patient.getPatientId());</span>
+            }
+
+<span class="nc" id="L323">        } catch (SQLException e) {</span>
+<span class="nc" id="L324">            logger.error(&quot;Error updating patient: {}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L325">            throw new PatientException(&quot;Failed to update patient: &quot; + e.getMessage(), e);</span>
+<span class="fc" id="L326">        }</span>
+<span class="fc" id="L327">    }</span>
+
+    /**
+     * Batch update multiple patients
+     * 
+     * @param patients List of Patient objects to update
+     * @throws PatientException if batch operation fails
+     */
+    public void updatePatientsBatch(List&lt;Patient&gt; patients) throws PatientException {
+<span class="pc bpc" id="L336" title="2 of 4 branches missed.">        if (patients == null || patients.isEmpty()) {</span>
+<span class="nc" id="L337">            throw new PatientException(&quot;Patient list cannot be null or empty&quot;);</span>
+        }
+
+<span class="fc" id="L340">        String sql = &quot;UPDATE PATIENT SET NAME = ?, GENDER = ?, DATE_OF_BIRTH = ?, LOCATION = ? WHERE PATIENT_ID = ?&quot;;</span>
+<span class="fc" id="L341">        long startTime = System.currentTimeMillis();</span>
+        
+<span class="fc" id="L343">        try (Connection connection = DatabaseConfig.getConnection();</span>
+<span class="fc" id="L344">             PreparedStatement pstmt = connection.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L346">            connection.setAutoCommit(false);</span>
+            
+<span class="fc bfc" id="L348" title="All 2 branches covered.">            for (Patient patient : patients) {</span>
+<span class="fc" id="L349">                pstmt.setString(1, patient.getName());</span>
+<span class="fc" id="L350">                pstmt.setString(2, patient.getGender());</span>
+<span class="fc" id="L351">                pstmt.setDate(3, java.sql.Date.valueOf(patient.getDateOfBirth()));</span>
+<span class="fc" id="L352">                pstmt.setString(4, patient.getLocation());</span>
+<span class="fc" id="L353">                pstmt.setString(5, patient.getPatientId());</span>
+<span class="fc" id="L354">                pstmt.addBatch();</span>
+<span class="fc" id="L355">            }</span>
+
+<span class="fc" id="L357">            int[] results = pstmt.executeBatch();</span>
+<span class="fc" id="L358">            connection.commit();</span>
+<span class="fc" id="L359">            connection.setAutoCommit(true);</span>
+            
+<span class="fc" id="L361">            logger.info(&quot;Batch update completed: {} patients updated in {} ms&quot;, </span>
+<span class="fc" id="L362">                results.length, System.currentTimeMillis() - startTime);</span>
+            
+            // Update cache
+            if (CACHE_ENABLED) {
+<span class="fc" id="L366">                patients.forEach(this::cachePatient);</span>
+            }
+
+<span class="nc" id="L369">        } catch (SQLException e) {</span>
+<span class="nc" id="L370">            logger.error(&quot;Error in batch update: {}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L371">            throw new PatientException(&quot;Failed to batch update patients: &quot; + e.getMessage(), e);</span>
+<span class="fc" id="L372">        }</span>
+<span class="fc" id="L373">    }</span>
+
+    /**
+     * Deletes a patient by patient ID
+     * 
+     * @param patientId the patient ID
+     * @throws PatientException if deletion fails
+     */
+    public void deletePatient(String patientId) throws PatientException {
+<span class="pc bpc" id="L382" title="2 of 4 branches missed.">        if (patientId == null || patientId.isEmpty()) {</span>
+<span class="nc" id="L383">            logger.warn(&quot;Attempt to delete patient with null or empty patient ID&quot;);</span>
+<span class="nc" id="L384">            throw new PatientException(&quot;Patient ID cannot be null or empty&quot;);</span>
+        }
+
+<span class="fc" id="L387">        String sql = &quot;DELETE FROM PATIENT WHERE PATIENT_ID = ?&quot;;</span>
+
+<span class="fc" id="L389">        try (Connection connection = DatabaseConfig.getConnection();</span>
+<span class="fc" id="L390">             PreparedStatement pstmt = connection.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L392">            pstmt.setString(1, patientId);</span>
+<span class="fc" id="L393">            int rowsDeleted = pstmt.executeUpdate();</span>
+
+<span class="fc bfc" id="L395" title="All 2 branches covered.">            if (rowsDeleted &gt; 0) {</span>
+<span class="fc" id="L396">                logger.info(&quot;Patient deleted successfully with ID: {}&quot;, patientId);</span>
+                // Remove from cache
+                if (CACHE_ENABLED) {
+<span class="fc" id="L399">                    patientCache.remove(patientId);</span>
+                }
+            } else {
+<span class="fc" id="L402">                logger.warn(&quot;No patient found to delete with ID: {}&quot;, patientId);</span>
+<span class="fc" id="L403">                throw new PatientException(&quot;Patient not found with ID: &quot; + patientId);</span>
+            }
+
+<span class="nc" id="L406">        } catch (SQLException e) {</span>
+<span class="nc" id="L407">            logger.error(&quot;Error deleting patient: {}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L408">            throw new PatientException(&quot;Failed to delete patient: &quot; + e.getMessage(), e);</span>
+<span class="fc" id="L409">        }</span>
+<span class="fc" id="L410">    }</span>
+
+    /**
+     * Maps a database row to a Patient object
+     * 
+     * @param rs the ResultSet
+     * @return Patient object
+     * @throws SQLException if mapping fails
+     */
+    private Patient mapRowToPatient(ResultSet rs) throws SQLException {
+<span class="fc" id="L420">        Patient patient = new Patient();</span>
+<span class="fc" id="L421">        patient.setPatientId(rs.getString(&quot;PATIENT_ID&quot;));</span>
+<span class="fc" id="L422">        patient.setName(rs.getString(&quot;NAME&quot;));</span>
+<span class="fc" id="L423">        patient.setGender(rs.getString(&quot;GENDER&quot;));</span>
+<span class="fc" id="L424">        patient.setDateOfBirth(rs.getDate(&quot;DATE_OF_BIRTH&quot;).toLocalDate());</span>
+<span class="fc" id="L425">        patient.setLocation(rs.getString(&quot;LOCATION&quot;));</span>
+<span class="fc" id="L426">        return patient;</span>
+    }
+
+    /**
+     * Caches a patient with LRU eviction policy
+     * 
+     * @param patient the Patient to cache
+     */
+    private void cachePatient(Patient patient) {
+<span class="pc bpc" id="L435" title="1 of 2 branches missed.">        if (patientCache.size() &gt;= MAX_CACHE_SIZE) {</span>
+            // Simple LRU: remove first entry when cache is full
+            // In production, use LinkedHashMap with access-order or Cache library
+<span class="nc" id="L438">            patientCache.clear();</span>
+<span class="nc" id="L439">            logger.debug(&quot;Cache size exceeded, cleared for new entries&quot;);</span>
+        }
+<span class="fc" id="L441">        patientCache.put(patient.getPatientId(), patient);</span>
+<span class="fc" id="L442">    }</span>
+
+    /**
+     * Clears the entire cache (useful for testing or maintenance)
+     */
+    public void clearCache() {
+<span class="fc" id="L448">        patientCache.clear();</span>
+<span class="fc" id="L449">        logger.info(&quot;Patient cache cleared&quot;);</span>
+<span class="fc" id="L450">    }</span>
+
+    /**
+     * Gets cache statistics
+     * 
+     * @return Cache statistics as a formatted string
+     */
+    public String getCacheStats() {
+<span class="fc" id="L458">        return String.format(&quot;Cache Size: %d / %d entries&quot;, patientCache.size(), MAX_CACHE_SIZE);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

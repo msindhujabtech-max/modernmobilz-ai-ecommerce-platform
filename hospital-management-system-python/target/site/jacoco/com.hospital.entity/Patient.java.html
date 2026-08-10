@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Patient.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Hospital Management System</a> &gt; <a href="index.source.html" class="el_package">com.hospital.entity</a> &gt; <span class="el_source">Patient.java</span></div><h1>Patient.java</h1><pre class="source lang-java linenums">package com.hospital.entity;
+
+import java.time.LocalDate;
+import java.util.Objects;
+
+/**
+ * Patient Entity Class
+ * Represents a patient in the Hospital Management System with personal information.
+ */
+public class Patient {
+    private String patientId;
+    private String name;
+    private String gender;
+    private LocalDate dateOfBirth;
+    private String location;
+
+    // Default Constructor
+<span class="fc" id="L18">    public Patient() {</span>
+<span class="fc" id="L19">    }</span>
+
+    // Parameterized Constructor
+<span class="fc" id="L22">    public Patient(String patientId, String name, String gender, LocalDate dateOfBirth, String location) {</span>
+<span class="fc" id="L23">        this.patientId = patientId;</span>
+<span class="fc" id="L24">        this.name = name;</span>
+<span class="fc" id="L25">        this.gender = gender;</span>
+<span class="fc" id="L26">        this.dateOfBirth = dateOfBirth;</span>
+<span class="fc" id="L27">        this.location = location;</span>
+<span class="fc" id="L28">    }</span>
+
+    // Getters and Setters
+    public String getPatientId() {
+<span class="fc" id="L32">        return patientId;</span>
+    }
+
+    public void setPatientId(String patientId) {
+<span class="fc" id="L36">        this.patientId = patientId;</span>
+<span class="fc" id="L37">    }</span>
+
+    public String getName() {
+<span class="fc" id="L40">        return name;</span>
+    }
+
+    public void setName(String name) {
+<span class="fc" id="L44">        this.name = name;</span>
+<span class="fc" id="L45">    }</span>
+
+    public String getGender() {
+<span class="fc" id="L48">        return gender;</span>
+    }
+
+    public void setGender(String gender) {
+<span class="fc" id="L52">        this.gender = gender;</span>
+<span class="fc" id="L53">    }</span>
+
+    public LocalDate getDateOfBirth() {
+<span class="fc" id="L56">        return dateOfBirth;</span>
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+<span class="fc" id="L60">        this.dateOfBirth = dateOfBirth;</span>
+<span class="fc" id="L61">    }</span>
+
+    public String getLocation() {
+<span class="fc" id="L64">        return location;</span>
+    }
+
+    public void setLocation(String location) {
+<span class="fc" id="L68">        this.location = location;</span>
+<span class="fc" id="L69">    }</span>
+
+    // equals() method for object comparison
+    @Override
+    public boolean equals(Object o) {
+<span class="pc bpc" id="L74" title="1 of 2 branches missed.">        if (this == o) return true;</span>
+<span class="pc bpc" id="L75" title="2 of 4 branches missed.">        if (o == null || getClass() != o.getClass()) return false;</span>
+<span class="fc" id="L76">        Patient patient = (Patient) o;</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">        return Objects.equals(patientId, patient.patientId) &amp;&amp;</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">                Objects.equals(name, patient.name) &amp;&amp;</span>
+<span class="pc bpc" id="L79" title="1 of 2 branches missed.">                Objects.equals(gender, patient.gender) &amp;&amp;</span>
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">                Objects.equals(dateOfBirth, patient.dateOfBirth) &amp;&amp;</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">                Objects.equals(location, patient.location);</span>
+    }
+
+    // hashCode() method
+    @Override
+    public int hashCode() {
+<span class="fc" id="L87">        return Objects.hash(patientId, name, gender, dateOfBirth, location);</span>
+    }
+
+    // toString() method for object representation
+    @Override
+    public String toString() {
+<span class="fc" id="L93">        return &quot;Patient{&quot; +</span>
+                &quot;patientId='&quot; + patientId + '\'' +
+                &quot;, name='&quot; + name + '\'' +
+                &quot;, gender='&quot; + gender + '\'' +
+                &quot;, dateOfBirth=&quot; + dateOfBirth +
+                &quot;, location='&quot; + location + '\'' +
+                '}';
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

@@ -1,0 +1,138 @@
+name: Backend Tests & Linting
+
+on:
+  push:
+    branches: [ main, develop, 'feature/**', 'bugfix/**' ]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-tests.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'backend/**'
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────────
+  # Code Quality Checks
+  # ─────────────────────────────────────────────────────────────────────────
+  lint:
+    runs-on: ubuntu-latest
+    name: Lint & Format Check
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        cd backend
+        pip install -r requirements.txt
+        pip install flake8 black isort mypy
+    
+    - name: Run flake8
+      run: |
+        cd backend
+        flake8 app tests --count --select=E9,F63,F7,F82 --show-source --statistics
+    
+    - name: Check black formatting
+      run: |
+        cd backend
+        black --check app tests
+    
+    - name: Check import sorting
+      run: |
+        cd backend
+        isort --check-only app tests
+    
+    - name: Run mypy type check
+      run: |
+        cd backend
+        mypy app
+  
+  # ─────────────────────────────────────────────────────────────────────────
+  # Unit Tests
+  # ─────────────────────────────────────────────────────────────────────────
+  test:
+    runs-on: ubuntu-latest
+    name: Unit Tests
+    needs: lint
+    
+    services:
+      postgres:
+        image: pgvector/pgvector:pg15-latest
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: test_db
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        cd backend
+        pip install -r requirements.txt
+        pip install pytest pytest-cov pytest-asyncio
+    
+    - name: Run tests with coverage
+      env:
+        DATABASE_URL: postgresql://test_user:test_password@localhost:5432/test_db
+        REDIS_URL: redis://localhost:6379/0
+        API_ENV: testing
+        DEBUG: "false"
+        SECRET_KEY: test-secret-key
+      run: |
+        cd backend
+        pytest tests/ \
+          --cov=app \
+          --cov-report=xml \
+          --cov-report=html \
+          --cov-report=term-missing \
+          -v \
+          --tb=short
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        files: ./backend/coverage.xml
+        flags: backend
+        name: backend-coverage
+        fail_ci_if_error: false
+
+# ═════════════════════════════════════════════════════════════════════════════
+# FRONTEND CI/CD WORKFLOW (separate file: frontend-tests.yml)
+# ═════════════════════════════════════════════════════════════════════════════
+# This workflow runs on frontend changes, linting, TypeScript checks, tests
+#
+# ═════════════════════════════════════════════════════════════════════════════
+# DEPLOYMENT WORKFLOW (future - deploy.yml)
+# ═════════════════════════════════════════════════════════════════════════════
+# Automatically deploy to staging/production after tests pass
